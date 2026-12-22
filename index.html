@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【非公式】315 PRODUCTION SCHEDULE</title>
+  <meta name="description" content="アイドルマスター SideMの3公式サイト（アイマス ポータル・Lantis・315 PASSION CONTENTS）の予定を自動統合し、スマホで見切れずに確認できる非公式スケジュールツール" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230d9f7e'><rect width='24' height='24' rx='5'/><rect x='5' y='6' width='14' height='13' rx='2' fill='white'/><circle cx='9' cy='12' r='1.5' fill='%230d9f7e'/><circle cx='15' cy='12' r='1.5' fill='%23d81b60'/><circle cx='12' cy='16' r='1.5' fill='%23d97706'/></svg>" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <style>
+    :root {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0d9f7e;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #0d9f7e;
+      --link: #0284c7;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --content: #1e293b;
+        --card: #162033;
+        --sidebar: #0f172a;
+        --card-border: #334155;
+        --border: #334155;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
+        --secondary: #263348;
+        --secondary-foreground: #e2e8f0;
+        --accent: #14b8a6;
+        --link: #38bdf8;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", Meiryo, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Calendar grid cell */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .cal-day-btn {
+      min-height: 54px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--content);
+      color: var(--foreground);
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+      min-width: 0;
+    }
+
+    .cal-day-btn:hover {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 8%, var(--content));
+    }
+
+    .cal-day-btn.is-today {
+      box-shadow: inset 0 0 0 1.5px var(--link);
+    }
+
+    .cal-day-btn.is-selected {
+      background-color: color-mix(in srgb, var(--primary) 16%, var(--card));
+      border: 2px solid var(--primary);
+    }
+
+    .cal-day-btn.is-muted {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Toggle switch */
+    .switch-track {
+      width: 40px;
+      height: 22px;
+      border-radius: 9999px;
+      position: relative;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch-track[data-on="true"] .switch-thumb {
+      transform: translateX(18px);
+    }
+
+    /* Subtle inline fade reveal for accordions & panels */
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal-in {
+      animation: revealIn 0.18s ease-out;
+    }
+
+    /* Non-intrusive toast banner (never a modal) */
+    #toast-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      max-width: calc(100vw - 24px);
+    }
+    #toast-bar.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <!-- Main container (zero modal overlays; normal document flow for mobile & Google Sites iframe safety) -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-3 sm:space-y-4">
+
+    <!-- Header Bar -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 text-white shadow-sm" style="background-color:#0d9f7e;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <circle cx="8" cy="15" r="1.3" fill="currentColor"></circle>
+              <circle cx="12" cy="15" r="1.3" fill="currentColor"></circle>
+              <circle cx="16" cy="15" r="1.3" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate">【非公式】315 PRODUCTION SCHEDULE</h1>
+            <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">最新スケジュールを読み込み中…</p>
+          </div>
+        </div>
+
+        <!-- Primary Controls: Duplicate Merge ON/OFF + Settings/Data -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="merge-toggle-btn"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer transition-colors"
+          >
+            <span class="switch-track" id="merge-switch-track" data-on="true" style="background-color:#0d9f7e;">
+              <span class="switch-thumb"></span>
+            </span>
+            <span class="text-xs font-bold whitespace-nowrap" id="merge-toggle-label">重複統合 ON</span>
+            <span class="text-xs font-semibold px-1.5 py-0.5 rounded-md whitespace-nowrap" id="merge-savings-badge" style="background-color:color-mix(in srgb, #0d9f7e 16%, transparent);color:#0f766e;">-0件</span>
+          </button>
+
+          <button
+            id="settings-toggle-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold cursor-pointer whitespace-nowrap"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"></path>
+            </svg>
+            <span>設定・データ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Collapsible Settings / Data Panel -->
+      <section id="settings-panel" class="hidden reveal-in pt-3 border-t border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5" id="source-status-badges"></div>
+          <span id="fetched-at-label" class="text-[var(--muted-foreground)] font-mono"></span>
+        </div>
+
+        <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold">自動更新スケジュール（GitHub Actions）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">毎日3回（JST 00:15 / 12:15 / 18:15）に3公式サイトから自動取得・反映されます。</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="reload-data-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer whitespace-nowrap">最新データを再読込</button>
+              <a
+                href="https://github.com/SameC414/315-production-schedule/actions/workflows/update-and-deploy.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap"
+              >手動取得 (Actions) ↗</a>
+            </div>
+          </div>
+          <div id="sync-status-msg" class="hidden text-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <button id="export-month-ics-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">表示月を.ics出力</button>
+          <button id="export-fav-ics-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">★お気に入りを.ics出力</button>
+          <button id="export-json-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">JSON書き出し</button>
+          <button id="reset-overrides-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">手動統合/解除をリセット</button>
+          <span id="override-count-label" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+      </section>
+
+      <!-- Compact Search & Filter Row -->
+      <div class="pt-2 border-t border-[var(--border)] space-y-2">
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 min-w-0">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="全期間を検索（例：Beit / 公開録音 / クルーズ / 1コマ）"
+              class="w-full pl-8 pr-3 py-2 rounded-xl text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]"
+            />
+          </div>
+          <button
+            id="fav-only-btn"
+            type="button"
+            aria-pressed="false"
+            class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap flex-shrink-0"
+          >
+            ★ お気に入り
+          </button>
+          <button
+            id="mobile-filter-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="filter-pills-wrap"
+            class="md:hidden px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer whitespace-nowrap flex-shrink-0"
+          >
+            絞込 ▾
+          </button>
+        </div>
+
+        <div id="filter-pills-wrap" class="hidden md:flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div id="source-filter-pills" class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap"></div>
+          <div id="category-filter-pills" class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Data load error banner (inline, hidden unless fetch fails) -->
+    <div id="load-error-banner" class="hidden rounded-2xl bg-[var(--card)] border border-[var(--error)] p-4 text-xs space-y-2">
+      <div class="font-bold" style="color:var(--error);">スケジュールデータの読み込みに失敗しました</div>
+      <p id="load-error-detail" class="text-[var(--muted-foreground)]"></p>
+      <button id="retry-load-btn" type="button" class="px-3 py-1.5 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">再試行する</button>
+    </div>
+
+    <!-- Main Master-Detail Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left Column: Monthly Calendar + Multi-Day Campaigns -->
+      <section class="lg:col-span-5 space-y-3 lg:sticky lg:top-4">
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm space-y-3">
+          <!-- Month Nav -->
+          <div class="flex items-center justify-between gap-2">
+            <button id="prev-month-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-bold cursor-pointer whitespace-nowrap">◀ 前月</button>
+            <h2 id="month-heading" class="text-sm sm:text-base font-bold whitespace-nowrap">—</h2>
+            <button id="next-month-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-bold cursor-pointer whitespace-nowrap">翌月 ▶</button>
+          </div>
+
+          <!-- Dynamic Quick Jump Pills -->
+          <div id="quick-jump-bar" class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap"></div>
+
+          <!-- Weekday Labels -->
+          <div class="cal-grid text-center text-xs font-bold">
+            <div style="color:#dc2626;">日</div>
+            <div class="text-[var(--muted-foreground)]">月</div>
+            <div class="text-[var(--muted-foreground)]">火</div>
+            <div class="text-[var(--muted-foreground)]">水</div>
+            <div class="text-[var(--muted-foreground)]">木</div>
+            <div class="text-[var(--muted-foreground)]">金</div>
+            <div style="color:#2563eb;">土</div>
+          </div>
+
+          <!-- Calendar Grid -->
+          <div id="calendar-grid" class="cal-grid"></div>
+
+          <!-- Source Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#009b82;"></span>ポータル</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#d81b60;"></span>Lantis</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:#d97706;"></span>315コンテンツ</span>
+            </div>
+            <span id="month-summary-badge" class="font-semibold text-[var(--foreground)]"></span>
+          </div>
+        </div>
+
+        <!-- Multi-day Ongoing Campaigns -->
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm">
+          <button
+            id="ongoing-toggle-btn"
+            type="button"
+            aria-expanded="true"
+            class="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+          >
+            <span class="text-xs sm:text-sm font-bold" id="ongoing-heading">開催中の期間イベント・コラボ</span>
+            <span id="ongoing-chevron" class="text-xs font-bold text-[var(--muted-foreground)]">▴</span>
+          </button>
+          <div id="ongoing-list" class="mt-2.5 space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Agenda Cards (or Cross-Month Search Results) -->
+      <section class="lg:col-span-7 space-y-3 min-w-0">
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 id="agenda-heading" class="text-sm sm:text-base font-bold leading-tight">—</h2>
+              <p id="agenda-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5"></p>
+            </div>
+            <div id="day-stepper-group" class="flex items-center gap-1.5 flex-shrink-0">
+              <button id="prev-event-day-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold cursor-pointer whitespace-nowrap">◀ 前の予定日</button>
+              <button id="next-event-day-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-semibold cursor-pointer whitespace-nowrap">次の予定日 ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="agenda-list" class="space-y-3">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center text-xs text-[var(--muted-foreground)]">
+            公式スケジュールを読み込み中です…
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Subtle Footer -->
+    <footer class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] px-4 py-3 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+      <span>非公式ファンメイドツール｜情報は各公式サイトの記載を優先してください。</span>
+      <span>案B（アジェンダ連動・インライン展開）｜<a href="https://github.com/SameC414/315-production-schedule" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--foreground)]">GitHub</a></span>
+    </footer>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast-bar" role="status" aria-live="polite" class="px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg whitespace-nowrap overflow-hidden text-ellipsis"></div>
+
+  <script>
+    // =========================================================================
+    // 1. FALLBACK SCHEMA & CONSTANTS (Dynamic JST today + live JSON fetch)
+    // =========================================================================
+    const FALLBACK_DATA = {
+      fetchedAt: '',
+      sourceCounts: { portal: 0, lantis: 0, asobi: 0 },
+      sources: {
+        portal: { id: 'portal', name: 'ポータル', fullName: 'アイマス ポータル', url: 'https://idolmaster-official.jp/schedule', color: '#009b82' },
+        lantis: { id: 'lantis', name: 'Lantis', fullName: 'Lantis 公式', url: 'https://www.lantis.jp/sidem/', color: '#d81b60' },
+        asobi: { id: 'asobi', name: '315コンテンツ', fullName: '315 PASSION CONTENTS', url: 'https://asobistory.asobistore.jp/info/list/', color: '#d97706' }
+      },
+      events: []
+    };
+
+    function getTodayJst() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Tokyo',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date());
+      } catch (_) {
+        const d = new Date(Date.now() + 9 * 3600 * 1000);
+        return d.toISOString().slice(0, 10);
+      }
+    }
+
+    const TODAY_STR = getTodayJst();
+    const [INIT_YEAR, INIT_MONTH] = TODAY_STR.split('-').map(Number);
+    const WEEKDAYS_JA = ['日', '月', '火', '水', '木', '金', '土'];
+
+    const STORAGE_KEYS = {
+      mergeOn: 'sidem_b_merge_on',
+      favorites: 'sidem_b_favorites',
+      splitGroups: 'sidem_b_split_groups',
+      manualMerges: 'sidem_b_manual_merges',
+      cachedData: 'sidem_b_cached_data_v2'
+    };
+
+    const GENERIC_URLS = new Set([
+      'https://idolmaster-official.jp/sidem',
+      'https://idolmaster-official.jp/schedule',
+      'https://www.lantis.jp/sidem',
+      'https://www.lantis.jp/sidem/event',
+      'https://www.lantis.jp/sidem/releaseinfo',
+      'https://www.lantis.jp/sidem/radio',
+      'https://ch.nicovideo.jp/sidem',
+      'https://asobistory.asobistore.jp/info/list',
+      'https://asobistory.asobistore.jp/archives'
+    ]);
+
+    const CATEGORIES = ['すべて', 'ライブ・イベント', 'ミュージック', 'ラジオ', 'ゲーム', '配信番組', 'コラボ・グッズ'];
+    const CMS_PATH_RE = /^cms_content\/[^\s]+\.html$/i;
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(u) {
+      if (!u) return '';
+      try {
+        const parsed = new URL(u);
+        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function formatJapaneseDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return `${y}年${m}月${d}日（${WEEKDAYS_JA[dt.getUTCDay()]}）`;
+    }
+
+    function formatShortDate(iso) {
+      const [, m, d] = iso.split('-').map(Number);
+      return `${m}/${d}`;
+    }
+
+    function formatFetchedAt(iso) {
+      if (!iso) return '未取得';
+      try {
+        const d = new Date(iso);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return `${y}/${m}/${day} ${hh}:${mm} 更新`;
+      } catch (_) {
+        return String(iso);
+      }
+    }
+
+    function hostLabel(url, fallback) {
+      try {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        if (host.includes('nicovideo')) return 'ニコニコ';
+        if (host.includes('youtube')) return 'YouTube';
+        if (host.includes('animate')) return 'アニメイト';
+        if (host.includes('willer')) return 'WILLER';
+        if (host.includes('joypolis')) return 'ジョイポリス';
+        if (host.includes('idolmaster-official')) return '特設ページ';
+        if (host.includes('lantis')) return 'Lantis';
+        if (host.includes('asobistore')) return 'ASOBI STORE';
+        return fallback || '特設/公式';
+      } catch (_) {
+        return fallback || '特設/公式';
+      }
+    }
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    const savedCache = loadJson(STORAGE_KEYS.cachedData, null);
+    let dataset = (savedCache && Array.isArray(savedCache.events) && savedCache.events.length > 0)
+      ? savedCache
+      : FALLBACK_DATA;
+
+    const state = {
+      mergeOn: loadJson(STORAGE_KEYS.mergeOn, true),
+      year: INIT_YEAR,
+      month: INIT_MONTH,
+      selectedDate: TODAY_STR,
+      searchQuery: '',
+      sourceFilter: 'all',
+      categoryFilter: 'すべて',
+      favOnly: false,
+      settingsOpen: false,
+      ongoingOpen: true,
+      expandedAccordions: {},
+      favorites: new Set(loadJson(STORAGE_KEYS.favorites, [])),
+      splitGroups: new Set(loadJson(STORAGE_KEYS.splitGroups, [])),
+      manualMerges: loadJson(STORAGE_KEYS.manualMerges, []),
+      isLoaded: dataset.events.length > 0
+    };
+
+    let cachedClusters = null;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-bar');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2500);
+    }
+
+    // =========================================================================
+    // 3. DEDUPLICATION ENGINE (3-Signal Union-Find + Manual Overrides)
+    // =========================================================================
+    function canonicalUrl(u) {
+      if (!u) return '';
+      try {
+        const parsed = new URL(u);
+        const clean = (parsed.origin + parsed.pathname).replace(/\/+$/, '').toLowerCase();
+        return GENERIC_URLS.has(clean) ? '' : clean;
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function normalizeTitle(str) {
+      let s = (str || '').normalize('NFKC').toLowerCase();
+      const strips = [
+        /the idolm@ster\s*sidem/g,
+        /アイドルマスター\s*sidem/g,
+        /【sidem】/g,
+        /～p@ssion challenge we are 315[!！]?～/g,
+        /【初回限定盤】/g,
+        /【通常盤】/g,
+        /【生産限定盤】/g,
+        /【限定盤】/g,
+        /発売決定[!！]?/g,
+        /開催決定[!！]?/g,
+        /発売日/g,
+        /ストーリー追加[!！]?/g,
+        /更新/g,
+        /\bcd\b/g,
+        /cd(?=発売|リリース)/g
+      ];
+      for (const r of strips) s = s.replace(r, '');
+      return s.replace(/[\s\u3000|｜\-‐‑–—―~～!！?？・･:：,，.。/／「」『』()（）【】［］\[\]"'“”‘’]/g, '');
+    }
+
+    function bigrams(s) {
+      const arr = [];
+      for (let i = 0; i < s.length - 1; i++) arr.push(s.slice(i, i + 2));
+      return arr;
+    }
+
+    function diceScore(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1;
+      if (a.length < 2 || b.length < 2) return 0;
+      const ba = bigrams(a);
+      const bb = bigrams(b);
+      const map = new Map();
+      for (const g of ba) map.set(g, (map.get(g) || 0) + 1);
+      let overlap = 0;
+      for (const g of bb) {
+        const c = map.get(g) || 0;
+        if (c > 0) {
+          overlap++;
+          map.set(g, c - 1);
+        }
+      }
+      return (2 * overlap) / (ba.length + bb.length);
+    }
+
+    function matchEvents(a, b) {
+      if (a.startDate !== b.startDate || a.isMultiDay || b.isMultiDay) {
+        return { score: 0, reason: '' };
+      }
+
+      const urlsA = [canonicalUrl(a.url), canonicalUrl(a.externalUrl)].filter(Boolean);
+      const urlsB = [canonicalUrl(b.url), canonicalUrl(b.externalUrl)].filter(Boolean);
+      for (const ua of urlsA) {
+        if (urlsB.includes(ua)) return { score: 1.0, reason: 'URL一致' };
+      }
+      if (a.catalogCode && b.catalogCode && a.catalogCode === b.catalogCode && a.category === b.category) {
+        return { score: 1.0, reason: `品番一致 (${a.catalogCode})` };
+      }
+
+      const ta = (a.rawTitle || a.title || '').normalize('NFKC').toLowerCase();
+      const tb = (b.rawTitle || b.title || '').normalize('NFKC').toLowerCase();
+      if (ta.includes('アイドルたちの1コマ') && tb.includes('アイドルたちの1コマ')) {
+        return { score: 0.95, reason: '公式連動ルール (1コマ)' };
+      }
+      const aRadio = ta.includes('315プロnight');
+      const bRadio = tb.includes('315プロnight');
+      const aKouroku = ta.includes('公開録音');
+      const bKouroku = tb.includes('公開録音');
+      if (aRadio && bRadio && !aKouroku && !bKouroku) {
+        return { score: 0.95, reason: '公式連動ルール (定例ラジオ)' };
+      }
+      if (aKouroku && bKouroku) {
+        return { score: 0.95, reason: '公式連動ルール (公開録音)' };
+      }
+
+      const na = normalizeTitle(a.rawTitle || a.title);
+      const nb = normalizeTitle(b.rawTitle || b.title);
+      if (!na || !nb) return { score: 0, reason: '' };
+      let score = diceScore(na, nb);
+      if (Math.min(na.length, nb.length) >= 6 && (na.includes(nb) || nb.includes(na))) {
+        score = Math.max(score, 0.90);
+      }
+      if (score >= 0.80) return { score, reason: `タイトル類似 ${Math.round(score * 100)}%` };
+      if (score >= 0.60) return { score, reason: `類似候補 ${Math.round(score * 100)}%` };
+      return { score, reason: '' };
+    }
+
+    function timeSpecificity(t) {
+      if (!t) return 0;
+      if (/[1-9]\d?:\d{2}|1回目/.test(t)) return 3;
+      if (/0?0:00/.test(t)) return 2;
+      if (/発売日|締切|期間/.test(t)) return 1;
+      return 1;
+    }
+
+    function cleanDesc(d) {
+      const s = (d || '').trim();
+      return (s && !CMS_PATH_RE.test(s)) ? s : '';
+    }
+
+    function buildClusterRecord(items, reasons, isManuallySplit, isAutoGroup, candidateIds) {
+      const sortedIds = items.map(it => it.id).sort();
+      const clusterKey = sortedIds.join('||');
+      const asobiEp = items.find(it => it.source === 'asobi' && /「アイドルたちの1コマ」.+（|「アイドルたちの1コマ」[^更]/.test(it.title));
+      const portalItem = items.find(it => it.source === 'portal');
+      const lantisItem = items.find(it => it.source === 'lantis');
+      let repTitle = items[0].title;
+      if (asobiEp) repTitle = asobiEp.title;
+      else if (portalItem) repTitle = portalItem.title;
+      else if (lantisItem) repTitle = lantisItem.title;
+
+      const bestTime = items
+        .map(it => it.timeText || '')
+        .sort((x, y) => timeSpecificity(y) - timeSpecificity(x) || y.length - x.length)[0] || '';
+
+      const venue = (items.find(it => (it.venue || '').trim()) || {}).venue || '';
+
+      const category = (portalItem && portalItem.category !== 'その他')
+        ? portalItem.category
+        : (items.find(it => it.category !== 'その他') || items[0]).category;
+
+      const bestCleanDesc = items
+        .map(it => cleanDesc(it.description))
+        .sort((x, y) => y.length - x.length)[0] || '';
+
+      const catalogs = [...new Set(items.map(it => it.catalogCode).filter(Boolean))];
+
+      // Deduplicate links ignoring #hash fragments
+      const links = [];
+      const seenLinks = new Set();
+      const pushLink = (url, label, color) => {
+        const clean = safeUrl(url);
+        if (!clean) return;
+        let norm = clean.replace(/\/+$/, '').toLowerCase();
+        try {
+          const parsed = new URL(clean);
+          norm = (parsed.origin + parsed.pathname).replace(/\/+$/, '').toLowerCase();
+        } catch (_) {}
+        if (seenLinks.has(norm)) return;
+        seenLinks.add(norm);
+        links.push({ url: clean, label, color });
+      };
+      items.forEach(it => {
+        const srcMeta = dataset.sources[it.source] || { name: it.source, color: '#475569' };
+        pushLink(it.url, `${srcMeta.name} ↗`, srcMeta.color);
+      });
+      items.forEach(it => {
+        if (it.externalUrl) {
+          const lbl = hostLabel(it.externalUrl, '特設/配信');
+          pushLink(it.externalUrl, `${lbl} ↗`, '#475569');
+        }
+      });
+
+      const sourceIds = [...new Set(items.map(it => it.source))];
+      return {
+        clusterKey,
+        id: items.length === 1 ? items[0].id : clusterKey,
+        startDate: items[0].startDate,
+        endDate: items[0].endDate,
+        isMultiDay: items[0].isMultiDay,
+        title: repTitle,
+        timeText: bestTime,
+        venue,
+        category,
+        description: bestCleanDesc,
+        catalogCodes: catalogs,
+        sourceIds,
+        items,
+        links,
+        reasons: [...new Set(reasons)],
+        isMerged: items.length > 1,
+        isManuallySplit: !!isManuallySplit,
+        autoGroupKey: isAutoGroup ? clusterKey : '',
+        candidateIds: candidateIds || []
+      };
+    }
+
+    function computeScheduleModel() {
+      const rawSingle = dataset.events.filter(e => !e.isMultiDay);
+      const ongoing = dataset.events.filter(e => e.isMultiDay);
+
+      const manualPairSet = new Set(
+        state.manualMerges.map(pair => [...pair].sort().join('||'))
+      );
+
+      const byDateRaw = new Map();
+      for (const ev of rawSingle) {
+        if (!byDateRaw.has(ev.startDate)) byDateRaw.set(ev.startDate, []);
+        byDateRaw.get(ev.startDate).push(ev);
+      }
+
+      const autoMergedRecords = [];
+      const rawRecords = [];
+      const activeRecords = [];
+      const candidateMap = new Map();
+
+      for (const [, list] of byDateRaw.entries()) {
+        const n = list.length;
+        const parent = list.map((_, i) => i);
+        const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));
+        const union = (x, y) => { parent[find(x)] = find(y); };
+        const edgeReasons = [];
+
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            const pairKey = [list[i].id, list[j].id].sort().join('||');
+            const m = matchEvents(list[i], list[j]);
+            if (manualPairSet.has(pairKey)) {
+              union(i, j);
+              edgeReasons.push({ i, j, reason: '手動統合' });
+            } else if (m.score >= 0.80) {
+              union(i, j);
+              edgeReasons.push({ i, j, reason: m.reason });
+            } else if (m.score >= 0.60) {
+              if (!candidateMap.has(list[i].id)) candidateMap.set(list[i].id, []);
+              if (!candidateMap.has(list[j].id)) candidateMap.set(list[j].id, []);
+              candidateMap.get(list[i].id).push({ otherId: list[j].id, reason: m.reason });
+              candidateMap.get(list[j].id).push({ otherId: list[i].id, reason: m.reason });
+            }
+          }
+        }
+
+        const groups = new Map();
+        for (let i = 0; i < n; i++) {
+          const r = find(i);
+          if (!groups.has(r)) groups.set(r, []);
+          groups.get(r).push(i);
+        }
+
+        for (const ev of list) {
+          rawRecords.push(buildClusterRecord([ev], [], false, false, candidateMap.get(ev.id) || []));
+        }
+
+        for (const idxs of groups.values()) {
+          const items = idxs.map(k => list[k]);
+          const reasons = edgeReasons
+            .filter(er => idxs.includes(er.i) && idxs.includes(er.j))
+            .map(er => er.reason);
+          const groupKey = items.map(it => it.id).sort().join('||');
+          const cands = items.length === 1 ? (candidateMap.get(items[0].id) || []) : [];
+          const rec = buildClusterRecord(items, reasons, false, items.length > 1, cands);
+          autoMergedRecords.push(rec);
+
+          if (!state.mergeOn) {
+            for (const it of items) {
+              activeRecords.push(buildClusterRecord([it], [], false, false, candidateMap.get(it.id) || []));
+            }
+          } else if (items.length > 1 && state.splitGroups.has(groupKey)) {
+            for (const it of items) {
+              const r = buildClusterRecord([it], ['手動で統合解除中'], true, false, []);
+              r.remergeKey = groupKey;
+              activeRecords.push(r);
+            }
+          } else {
+            activeRecords.push(rec);
+          }
+        }
+      }
+
+      const ongoingUnique = [];
+      const seenOg = new Set();
+      for (const og of ongoing) {
+        const k = `${og.startDate}|${og.endDate}|${normalizeTitle(og.title)}`;
+        if (seenOg.has(k)) continue;
+        seenOg.add(k);
+        ongoingUnique.push(buildClusterRecord([og], [], false, false, []));
+      }
+
+      cachedClusters = {
+        rawSingleCount: rawSingle.length,
+        autoMergedCount: autoMergedRecords.length,
+        savedTotal: rawSingle.length - autoMergedRecords.length,
+        activeCount: activeRecords.length,
+        activeRecords,
+        autoMergedRecords,
+        rawRecords,
+        ongoing: ongoingUnique
+      };
+      return cachedClusters;
+    }
+
+    function filterRecords(records) {
+      const q = state.searchQuery.trim().toLowerCase();
+      return records.filter(rec => {
+        if (state.favOnly && !isRecordFav(rec)) return false;
+        if (state.sourceFilter !== 'all' && !rec.sourceIds.includes(state.sourceFilter)) return false;
+        if (state.categoryFilter !== 'すべて' && rec.category !== state.categoryFilter) return false;
+        if (q) {
+          const hay = [
+            rec.title, rec.venue, rec.description, rec.category,
+            ...rec.catalogCodes,
+            ...rec.items.map(it => `${it.title} ${it.description} ${it.venue}`)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function isRecordFav(rec) {
+      return state.favorites.has(rec.id) || rec.items.some(it => state.favorites.has(it.id));
+    }
+
+    function toggleFavorite(recId) {
+      if (state.favorites.has(recId)) {
+        state.favorites.delete(recId);
+        showToast('お気に入りを解除しました');
+      } else {
+        state.favorites.add(recId);
+        showToast('お気に入りに登録しました');
+      }
+      saveJson(STORAGE_KEYS.favorites, [...state.favorites]);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 4. GOOGLE CALENDAR LINK & .ICS EXPORT
+    // =========================================================================
+    function buildGoogleCalendarUrl(rec) {
+      const ymd = rec.startDate.replace(/-/g, '');
+      const nextDateObj = new Date(rec.startDate + 'T00:00:00+09:00');
+      nextDateObj.setDate(nextDateObj.getDate() + 1);
+      const endYmd = rec.isMultiDay
+        ? (() => {
+            const ed = new Date(rec.endDate + 'T00:00:00+09:00');
+            ed.setDate(ed.getDate() + 1);
+            return ed.toISOString().slice(0, 10).replace(/-/g, '');
+          })()
+        : nextDateObj.toISOString().slice(0, 10).replace(/-/g, '');
+
+      let datesParam = `${ymd}/${endYmd}`;
+      const tm = /(\d{1,2}):(\d{2})/.exec(rec.timeText || '');
+      if (!rec.isMultiDay && tm && !/1回目|0?0:00/.test(rec.timeText)) {
+        const hh = String(tm[1]).padStart(2, '0');
+        const mm = tm[2];
+        const endH = String((parseInt(hh, 10) + 1) % 24).padStart(2, '0');
+        datesParam = `${ymd}T${hh}${mm}00/${ymd}T${endH}${mm}00`;
+      }
+
+      const detailsLines = [];
+      if (rec.timeText) detailsLines.push(`時間: ${rec.timeText}`);
+      if (rec.description) detailsLines.push(rec.description);
+      if (rec.links.length) {
+        detailsLines.push('');
+        detailsLines.push('公式リンク:');
+        rec.links.forEach(l => detailsLines.push(`${l.label.replace(/\s*↗$/, '')}: ${l.url}`));
+      }
+
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: rec.title,
+        dates: datesParam,
+        details: detailsLines.join('\n'),
+        location: rec.venue || '',
+        ctz: 'Asia/Tokyo'
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function escapeIcs(s) {
+      return String(s || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    }
+
+    function buildIcsString(records) {
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//315Schedule//SideM Unofficial Calendar//JA',
+        'CALSCALE:GREGORIAN',
+        'X-WR-CALNAME:315 PRODUCTION SCHEDULE',
+        'X-WR-TIMEZONE:Asia/Tokyo'
+      ];
+      records.forEach(rec => {
+        const ymd = rec.startDate.replace(/-/g, '');
+        const edObj = new Date((rec.endDate || rec.startDate) + 'T00:00:00Z');
+        edObj.setUTCDate(edObj.getUTCDate() + 1);
+        const endYmd = edObj.toISOString().slice(0, 10).replace(/-/g, '');
+        const desc = [
+          rec.timeText ? `時間: ${rec.timeText}` : '',
+          rec.description || '',
+          ...rec.links.map(l => `${l.label.replace(/\s*↗$/, '')}: ${l.url}`)
+        ].filter(Boolean).join('\n');
+
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:${escapeIcs(rec.id)}@315schedule.github.io`);
+        lines.push(`DTSTART;VALUE=DATE:${ymd}`);
+        lines.push(`DTEND;VALUE=DATE:${endYmd}`);
+        lines.push(`SUMMARY:${escapeIcs(rec.title)}`);
+        if (rec.venue) lines.push(`LOCATION:${escapeIcs(rec.venue)}`);
+        if (desc) lines.push(`DESCRIPTION:${escapeIcs(desc)}`);
+        if (rec.links[0]) lines.push(`URL:${rec.links[0].url}`);
+        lines.push('END:VEVENT');
+      });
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // =========================================================================
+    // 5. LIVE JSON FETCH (GitHub Pages ./data/schedules.json)
+    // =========================================================================
+    function setSyncStatus(msg, isError) {
+      const el = document.getElementById('sync-status-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.style.borderColor = isError ? 'var(--error)' : 'var(--primary)';
+      el.style.color = isError ? 'var(--error)' : 'var(--foreground)';
+    }
+
+    async function loadSchedulesJson(isManual) {
+      const reloadBtn = document.getElementById('reload-data-btn');
+      const errBanner = document.getElementById('load-error-banner');
+      if (reloadBtn) {
+        reloadBtn.disabled = true;
+        reloadBtn.textContent = '読込中…';
+      }
+      try {
+        const res = await fetch(`./data/schedules.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        if (!payload || !Array.isArray(payload.events)) {
+          throw new Error('JSON形式が不正です');
+        }
+        dataset = payload;
+        state.isLoaded = true;
+        saveJson(STORAGE_KEYS.cachedData, payload);
+        errBanner.classList.add('hidden');
+        renderAll();
+        if (isManual) {
+          setSyncStatus(`再読込完了：${payload.events.length}件（${formatFetchedAt(payload.fetchedAt)}）`, false);
+          showToast(`最新データ ${payload.events.length}件を読み込みました`);
+        }
+      } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        if (!state.isLoaded) {
+          document.getElementById('load-error-detail').textContent =
+            `./data/schedules.json の取得に失敗しました (${msg})。`;
+          errBanner.classList.remove('hidden');
+        }
+        if (isManual) {
+          setSyncStatus(`再読込に失敗しました：${msg}`, true);
+        }
+      } finally {
+        if (reloadBtn) {
+          reloadBtn.disabled = false;
+          reloadBtn.textContent = '最新データを再読込';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING
+    // =========================================================================
+    function renderHeaderAndSettings(model) {
+      const track = document.getElementById('merge-switch-track');
+      const label = document.getElementById('merge-toggle-label');
+      const badge = document.getElementById('merge-savings-badge');
+      const btn = document.getElementById('merge-toggle-btn');
+
+      btn.setAttribute('aria-checked', String(state.mergeOn));
+      track.setAttribute('data-on', String(state.mergeOn));
+      track.style.backgroundColor = state.mergeOn ? '#0d9f7e' : 'var(--border)';
+      label.textContent = state.mergeOn ? '重複統合 ON' : '重複統合 OFF';
+
+      const curSaved = model.rawSingleCount - model.activeCount;
+      if (state.mergeOn) {
+        badge.textContent = curSaved > 0 ? `-${curSaved}件削減` : '重複0件';
+        badge.style.backgroundColor = 'color-mix(in srgb, #0d9f7e 16%, transparent)';
+        badge.style.color = '#0f766e';
+      } else {
+        badge.textContent = `全${model.rawSingleCount}件`;
+        badge.style.backgroundColor = 'var(--secondary)';
+        badge.style.color = 'var(--secondary-foreground)';
+      }
+
+      document.getElementById('header-subtitle').textContent = dataset.events.length
+        ? `3公式サイト実データ ${dataset.events.length}件（単日${model.rawSingleCount}件・期間${model.ongoing.length}件）｜${formatFetchedAt(dataset.fetchedAt)}`
+        : '最新スケジュールを読み込み中…';
+
+      const srcWrap = document.getElementById('source-status-badges');
+      const counts = dataset.sourceCounts || {};
+      srcWrap.innerHTML = Object.values(dataset.sources).map(s => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-bold text-white" style="background-color:${s.color};">
+          ${escapeHtml(s.fullName)} ${counts[s.id] || 0}件
+        </span>
+      `).join('');
+      document.getElementById('fetched-at-label').textContent = formatFetchedAt(dataset.fetchedAt);
+
+      const ovCount = state.splitGroups.size + state.manualMerges.length;
+      document.getElementById('override-count-label').textContent = ovCount > 0 ? `手動調整 ${ovCount}件保存中` : '';
+    }
+
+    function renderFilterPills() {
+      const srcWrap = document.getElementById('source-filter-pills');
+      const srcOptions = [
+        { id: 'all', name: '全サイト' },
+        ...Object.values(dataset.sources).map(s => ({ id: s.id, name: s.name, color: s.color }))
+      ];
+      srcWrap.innerHTML = srcOptions.map(opt => {
+        const active = state.sourceFilter === opt.id;
+        return `<button type="button" onclick="setSourceFilter('${opt.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap border transition-colors ${active ? 'border-transparent text-white' : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--secondary)]'}" style="${active ? `background-color:${opt.color || 'var(--primary)'};` : ''}">${escapeHtml(opt.name)}</button>`;
+      }).join('');
+
+      const catWrap = document.getElementById('category-filter-pills');
+      catWrap.innerHTML = CATEGORIES.map(cat => {
+        const active = state.categoryFilter === cat;
+        return `<button type="button" onclick="setCategoryFilter('${cat}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap border transition-colors ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--secondary)]'}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      const favBtn = document.getElementById('fav-only-btn');
+      favBtn.setAttribute('aria-pressed', String(state.favOnly));
+      if (state.favOnly) {
+        favBtn.style.backgroundColor = '#d97706';
+        favBtn.style.color = '#ffffff';
+        favBtn.style.borderColor = '#d97706';
+      } else {
+        favBtn.style.backgroundColor = '';
+        favBtn.style.color = '';
+        favBtn.style.borderColor = '';
+      }
+    }
+
+    function renderQuickJumpPills(model) {
+      const bar = document.getElementById('quick-jump-bar');
+      const monthStart = TODAY_STR.slice(0, 7) + '-01';
+      const rawCounts = new Map();
+      const mergedCounts = new Map();
+      model.rawRecords.forEach(r => rawCounts.set(r.startDate, (rawCounts.get(r.startDate) || 0) + 1));
+      model.autoMergedRecords.forEach(r => mergedCounts.set(r.startDate, (mergedCounts.get(r.startDate) || 0) + 1));
+
+      const notables = [];
+      for (const [dt, rawC] of rawCounts.entries()) {
+        if (dt === TODAY_STR) continue;
+        const mC = mergedCounts.get(dt) || rawC;
+        const saved = rawC - mC;
+        if (saved <= 0 && rawC < 2) continue;
+        notables.push({ dt, rawC, mC, saved, isCurrentOrFuture: dt >= monthStart });
+      }
+      // Prioritize current/upcoming months, highest duplicate savings, then earliest date
+      notables.sort((a, b) =>
+        (b.isCurrentOrFuture - a.isCurrentOrFuture) ||
+        (b.saved - a.saved) ||
+        (b.rawC - a.rawC) ||
+        (a.dt < b.dt ? -1 : 1)
+      );
+
+      const picks = notables.slice(0, 5).sort((a, b) => (a.dt < b.dt ? -1 : 1));
+      const pills = [
+        { dt: TODAY_STR, label: `今日 ${formatShortDate(TODAY_STR)}`, isPrimary: true },
+        ...picks.map(p => ({
+          dt: p.dt,
+          label: p.saved > 0 ? `${formatShortDate(p.dt)} (${p.rawC}→${p.mC})` : `${formatShortDate(p.dt)} (${p.rawC}件)`,
+          isPrimary: false
+        }))
+      ];
+
+      bar.innerHTML = pills.map(p => `
+        <button
+          type="button"
+          onclick="selectDate('${p.dt}')"
+          class="px-2 py-1 rounded-lg text-xs font-semibold border cursor-pointer whitespace-nowrap ${p.isPrimary ? 'border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]' : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]'}"
+        >${escapeHtml(p.label)}</button>
+      `).join('');
+    }
+
+    function renderCalendar(model) {
+      document.getElementById('month-heading').textContent = `${state.year}年${state.month}月`;
+      const monthPrefix = `${state.year}-${String(state.month).padStart(2, '0')}-`;
+      const filtered = filterRecords(model.activeRecords);
+      const rawFiltered = filterRecords(model.rawRecords);
+
+      const byDate = new Map();
+      for (const r of filtered) {
+        if (!r.startDate.startsWith(monthPrefix)) continue;
+        if (!byDate.has(r.startDate)) byDate.set(r.startDate, []);
+        byDate.get(r.startDate).push(r);
+      }
+      const monthActiveCount = filtered.filter(r => r.startDate.startsWith(monthPrefix)).length;
+      const monthRawCount = rawFiltered.filter(r => r.startDate.startsWith(monthPrefix)).length;
+      document.getElementById('month-summary-badge').textContent = state.mergeOn && monthRawCount > monthActiveCount
+        ? `今月 ${monthActiveCount}件（元${monthRawCount}件）`
+        : `今月 ${monthActiveCount}件`;
+
+      const firstDay = new Date(Date.UTC(state.year, state.month - 1, 1));
+      const daysInMonth = new Date(Date.UTC(state.year, state.month, 0)).getUTCDate();
+      const startDow = firstDay.getUTCDay();
+
+      let html = '';
+      for (let i = 0; i < startDow; i++) {
+        html += `<div class="cal-day-btn is-muted"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dtStr = `${monthPrefix}${String(d).padStart(2, '0')}`;
+        const dow = (startDow + d - 1) % 7;
+        const numColor = dow === 0 ? '#dc2626' : dow === 6 ? '#2563eb' : 'var(--foreground)';
+        const dayRecs = byDate.get(dtStr) || [];
+        const isToday = dtStr === TODAY_STR;
+        const isSel = dtStr === state.selectedDate;
+
+        const dotColors = [];
+        dayRecs.forEach(r => r.sourceIds.forEach(sid => {
+          const c = (dataset.sources[sid] || {}).color || '#64748b';
+          if (!dotColors.includes(c)) dotColors.push(c);
+        }));
+
+        const hasMerged = dayRecs.some(r => r.isMerged);
+        html += `
+          <button type="button" onclick="selectDate('${dtStr}')" class="cal-day-btn ${isToday ? 'is-today' : ''} ${isSel ? 'is-selected' : ''}" aria-label="${formatJapaneseDate(dtStr)} ${dayRecs.length}件">
+            <span class="text-xs font-bold leading-none" style="color:${numColor};">${d}</span>
+            ${dayRecs.length ? `
+              <div class="flex items-center justify-center gap-0.5">
+                ${dotColors.slice(0, 3).map(c => `<span class="w-2 h-2 rounded-full" style="background-color:${c};"></span>`).join('')}
+              </div>
+              <span class="text-xs font-bold leading-none px-1 py-0.5 rounded" style="${hasMerged ? 'background:color-mix(in srgb,#0d9f7e 18%,transparent);color:#0f766e;' : 'background:var(--secondary);color:var(--secondary-foreground);'}">${dayRecs.length}件</span>
+            ` : ''}
+          </button>`;
+      }
+      const trailing = (7 - ((startDow + daysInMonth) % 7)) % 7;
+      for (let i = 0; i < trailing; i++) {
+        html += `<div class="cal-day-btn is-muted"></div>`;
+      }
+      document.getElementById('calendar-grid').innerHTML = html;
+
+      const activeOngoing = model.ongoing.filter(og => og.startDate <= state.selectedDate && og.endDate >= state.selectedDate);
+      document.getElementById('ongoing-heading').textContent = `開催中の期間イベント（${formatShortDate(state.selectedDate)} 時点：${activeOngoing.length}件）`;
+      document.getElementById('ongoing-chevron').textContent = state.ongoingOpen ? '▴' : '▾';
+      const ogList = document.getElementById('ongoing-list');
+      ogList.classList.toggle('hidden', !state.ongoingOpen);
+      if (!activeOngoing.length) {
+        ogList.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-1">この日に開催中の長期コラボ・期間イベントはありません。</div>`;
+      } else {
+        ogList.innerHTML = activeOngoing.map(og => `
+          <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-1.5 py-0.5 rounded font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${formatShortDate(og.startDate)}〜${formatShortDate(og.endDate)}</span>
+              <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(og.category)}</span>
+            </div>
+            <div class="text-xs font-bold leading-snug break-words">${escapeHtml(og.title)}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${og.links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-bold text-white hover:opacity-90 whitespace-nowrap" style="background-color:${l.color};">${escapeHtml(l.label)}</a>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderEventCard(rec, showDateBadge) {
+      const isExp = !!state.expandedAccordions[rec.id];
+      const fav = isRecordFav(rec);
+      const srcCount = rec.sourceIds.length;
+      const gcalUrl = buildGoogleCalendarUrl(rec);
+
+      const badgeRow = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+            ${showDateBadge ? `<button type="button" onclick="selectDate('${rec.startDate}')" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer hover:opacity-80 whitespace-nowrap">${formatShortDate(rec.startDate)}</button>` : ''}
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">${escapeHtml(rec.category)}</span>
+            ${rec.isMerged ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="background:color-mix(in srgb,#0d9f7e 18%,transparent);color:#0f766e;">${srcCount > 1 ? `${srcCount}社統合（${rec.items.length}件）` : `${rec.items.length}版統合`}</span>` : (() => {
+              const s = dataset.sources[rec.sourceIds[0]] || { name: rec.sourceIds[0], color: '#475569' };
+              return `<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:${s.color};">${escapeHtml(s.name)}</span>`;
+            })()}
+            ${rec.isManuallySplit ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="background:color-mix(in srgb,#d97706 18%,transparent);color:#b45309;">手動分離中</span>` : ''}
+            ${rec.catalogCodes.map(c => `<span class="px-1.5 py-0.5 rounded text-xs font-mono border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(c)}</span>`).join('')}
+          </div>
+          <button
+            type="button"
+            onclick="toggleFavorite('${escapeHtml(rec.id).replace(/'/g, "\\'")}')"
+            aria-label="${fav ? 'お気に入り解除' : 'お気に入り登録'}"
+            aria-pressed="${fav}"
+            class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center justify-center text-sm cursor-pointer flex-shrink-0 hover:border-[var(--primary)]"
+            style="${fav ? 'color:#d97706;border-color:#d97706;' : 'color:var(--muted-foreground);'}"
+          >${fav ? '★' : '☆'}</button>
+        </div>`;
+
+      let accordionHtml = '';
+      if (rec.isMerged) {
+        accordionHtml = `
+          <div class="pt-2 border-t border-[var(--border)]">
+            <button
+              type="button"
+              onclick="toggleAccordion('${escapeHtml(rec.id).replace(/'/g, "\\'")}')"
+              aria-expanded="${isExp}"
+              class="w-full py-1 flex items-center justify-between gap-2 text-xs font-bold text-[var(--link)] cursor-pointer text-left"
+            >
+              <span>統合された${rec.items.length}件の元記事・差分を${isExp ? '閉じる' : '見る'}${rec.reasons.length ? `（${escapeHtml(rec.reasons[0])}）` : ''}</span>
+              <span class="flex-shrink-0">${isExp ? '▴' : '▾'}</span>
+            </button>
+            ${isExp ? `
+              <div class="mt-2.5 space-y-2 reveal-in">
+                ${rec.items.map(it => {
+                  const s = dataset.sources[it.source] || { fullName: it.source, color: '#475569' };
+                  const cleanUrl = safeUrl(it.url);
+                  const itDesc = cleanDesc(it.description);
+                  return `
+                    <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold text-white" style="background-color:${s.color};">${escapeHtml(s.fullName)}</span>
+                        <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(it.timeText || it.rawCategory || '')}</span>
+                      </div>
+                      <div class="text-xs font-bold leading-snug break-words">${escapeHtml(it.title)}</div>
+                      ${it.venue ? `<div class="text-xs text-[var(--muted-foreground)] break-words">会場：${escapeHtml(it.venue)}</div>` : ''}
+                      ${itDesc ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed break-words" style="overflow-wrap:anywhere;">${escapeHtml(itDesc)}</p>` : ''}
+                      ${cleanUrl ? `<a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-[var(--link)] hover:underline">元記事を開く ↗</a>` : ''}
+                    </div>`;
+                }).join('')}
+                ${state.mergeOn ? `
+                  <div class="flex justify-end pt-1">
+                    <button
+                      type="button"
+                      onclick="splitCluster('${escapeHtml(rec.clusterKey).replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer"
+                    >誤統合の場合：この予定の統合を解除</button>
+                  </div>` : ''}
+              </div>` : ''}
+          </div>`;
+      } else if (rec.remergeKey || rec.candidateIds.length > 0) {
+        accordionHtml = `
+          <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
+            ${rec.remergeKey ? `
+              <button
+                type="button"
+                onclick="remergeCluster('${escapeHtml(rec.remergeKey).replace(/'/g, "\\'")}')"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer"
+                style="background-color:#0d9f7e;"
+              >再び自動統合する</button>` : ''}
+            ${rec.candidateIds.map(c => `
+              <button
+                type="button"
+                onclick="manualMergePair('${escapeHtml(rec.id).replace(/'/g, "\\'")}','${escapeHtml(c.otherId).replace(/'/g, "\\'")}')"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer"
+              >類似予定と手動統合（${escapeHtml(c.reason)}）</button>
+            `).join('')}
+          </div>`;
+      }
+
+      return `
+        <article class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 sm:p-4 shadow-sm space-y-2.5">
+          ${badgeRow}
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold leading-snug break-words">${escapeHtml(rec.title)}</h3>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
+              ${rec.timeText ? `<span><strong>時間：</strong>${escapeHtml(rec.timeText)}</span>` : ''}
+              ${rec.venue ? `<span class="break-words"><strong>場所：</strong>${escapeHtml(rec.venue)}</span>` : ''}
+            </div>
+          </div>
+          ${rec.description ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed break-words" style="overflow-wrap:anywhere;">${escapeHtml(rec.description)}</p>` : ''}
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            ${rec.links.map(l => `
+              <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-bold text-white hover:opacity-90 whitespace-nowrap" style="background-color:${l.color};">${escapeHtml(l.label)}</a>
+            `).join('')}
+            <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap">Googleカレンダー ↗</a>
+            <button type="button" onclick="exportSingleIcs('${escapeHtml(rec.id).replace(/'/g, "\\'")}')" class="inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">.ics</button>
+          </div>
+          ${accordionHtml}
+        </article>`;
+    }
+
+    function renderAgenda(model) {
+      const heading = document.getElementById('agenda-heading');
+      const sub = document.getElementById('agenda-sub');
+      const listEl = document.getElementById('agenda-list');
+      const stepper = document.getElementById('day-stepper-group');
+
+      if (!state.isLoaded && !dataset.events.length) {
+        heading.textContent = formatJapaneseDate(state.selectedDate);
+        sub.textContent = 'データ取得待ち…';
+        return;
+      }
+
+      const q = state.searchQuery.trim();
+      const filtered = filterRecords(model.activeRecords);
+
+      if (q) {
+        stepper.classList.add('hidden');
+        heading.textContent = `検索結果：「${q}」`;
+        const matches = filtered.sort((a, b) => a.startDate < b.startDate ? -1 : 1);
+        sub.textContent = `${matches.length}件ヒット（全期間・${state.mergeOn ? '重複統合 ON' : '重複統合 OFF'}）`;
+        listEl.innerHTML = matches.length
+          ? matches.slice(0, 60).map(r => renderEventCard(r, true)).join('')
+          : `<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center text-xs text-[var(--muted-foreground)] space-y-2">
+              <p>一致する予定が見つかりませんでした。</p>
+              <button type="button" onclick="clearSearchAndFilters()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">検索・絞り込みを解除</button>
+            </div>`;
+        return;
+      }
+
+      stepper.classList.remove('hidden');
+      heading.textContent = formatJapaneseDate(state.selectedDate);
+      const dayItems = filtered.filter(r => r.startDate === state.selectedDate);
+      const rawDayCount = filterRecords(model.rawRecords).filter(r => r.startDate === state.selectedDate).length;
+
+      if (state.mergeOn && rawDayCount > dayItems.length) {
+        sub.textContent = `統合後 ${dayItems.length}件（元データ ${rawDayCount}件から ${rawDayCount - dayItems.length}件削減）`;
+      } else {
+        sub.textContent = `${dayItems.length}件（${state.mergeOn ? '重複統合 ON' : '重複統合 OFF・元データ全件'}）`;
+      }
+
+      if (!dayItems.length) {
+        const nextDt = findAdjacentEventDate(model, state.selectedDate, 1);
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center space-y-3">
+            <p class="text-xs text-[var(--muted-foreground)]">この日に該当する単日予定はありません。</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              ${nextDt ? `<button type="button" onclick="selectDate('${nextDt}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">次の予定日（${formatShortDate(nextDt)}）へ →</button>` : ''}
+              <button type="button" onclick="selectDate('${TODAY_STR}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] cursor-pointer">今日（${formatShortDate(TODAY_STR)}）へ戻る</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = dayItems.map(r => renderEventCard(r, false)).join('');
+    }
+
+    function findAdjacentEventDate(model, fromDate, dir) {
+      const dates = [...new Set(filterRecords(model.activeRecords).map(r => r.startDate))].sort();
+      if (dir > 0) return dates.find(d => d > fromDate) || '';
+      for (let i = dates.length - 1; i >= 0; i--) {
+        if (dates[i] < fromDate) return dates[i];
+      }
+      return '';
+    }
+
+    function renderAll() {
+      const model = computeScheduleModel();
+      renderHeaderAndSettings(model);
+      renderFilterPills();
+      renderQuickJumpPills(model);
+      renderCalendar(model);
+      renderAgenda(model);
+    }
+
+    // =========================================================================
+    // 7. ACTIONS
+    // =========================================================================
+    function selectDate(dtStr) {
+      state.selectedDate = dtStr;
+      const [y, m] = dtStr.split('-').map(Number);
+      state.year = y;
+      state.month = m;
+      if (state.searchQuery) {
+        state.searchQuery = '';
+        document.getElementById('search-input').value = '';
+      }
+      renderAll();
+    }
+
+    function setSourceFilter(src) {
+      state.sourceFilter = src;
+      renderAll();
+    }
+
+    function setCategoryFilter(cat) {
+      state.categoryFilter = cat;
+      renderAll();
+    }
+
+    function toggleAccordion(recId) {
+      state.expandedAccordions[recId] = !state.expandedAccordions[recId];
+      renderAgenda(cachedClusters);
+    }
+
+    function splitCluster(clusterKey) {
+      state.splitGroups.add(clusterKey);
+      saveJson(STORAGE_KEYS.splitGroups, [...state.splitGroups]);
+      showToast('この予定の統合を解除しました（端末に保存）');
+      renderAll();
+    }
+
+    function remergeCluster(clusterKey) {
+      state.splitGroups.delete(clusterKey);
+      saveJson(STORAGE_KEYS.splitGroups, [...state.splitGroups]);
+      showToast('再び統合表示に戻しました');
+      renderAll();
+    }
+
+    function manualMergePair(idA, idB) {
+      const pair = [idA, idB].sort();
+      const key = pair.join('||');
+      if (!state.manualMerges.some(p => [...p].sort().join('||') === key)) {
+        state.manualMerges.push(pair);
+        saveJson(STORAGE_KEYS.manualMerges, state.manualMerges);
+      }
+      showToast('類似予定を手動で統合しました');
+      renderAll();
+    }
+
+    function exportSingleIcs(recId) {
+      const rec = cachedClusters.activeRecords.find(r => r.id === recId);
+      if (!rec) return;
+      downloadTextFile(`315schedule-${rec.startDate}.ics`, buildIcsString([rec]), 'text/calendar;charset=utf-8');
+      showToast('.icsファイルをダウンロードしました');
+    }
+
+    function clearSearchAndFilters() {
+      state.searchQuery = '';
+      state.sourceFilter = 'all';
+      state.categoryFilter = 'すべて';
+      state.favOnly = false;
+      document.getElementById('search-input').value = '';
+      renderAll();
+    }
+
+    document.getElementById('merge-toggle-btn').addEventListener('click', () => {
+      state.mergeOn = !state.mergeOn;
+      saveJson(STORAGE_KEYS.mergeOn, state.mergeOn);
+      showToast(state.mergeOn ? '重複統合をONにしました' : '重複統合をOFF（全件表示）にしました');
+      renderAll();
+    });
+
+    document.getElementById('settings-toggle-btn').addEventListener('click', () => {
+      state.settingsOpen = !state.settingsOpen;
+      document.getElementById('settings-panel').classList.toggle('hidden', !state.settingsOpen);
+      document.getElementById('settings-toggle-btn').setAttribute('aria-expanded', String(state.settingsOpen));
+    });
+
+    document.getElementById('mobile-filter-toggle').addEventListener('click', () => {
+      const wrap = document.getElementById('filter-pills-wrap');
+      const btn = document.getElementById('mobile-filter-toggle');
+      const closed = wrap.classList.contains('hidden');
+      wrap.classList.toggle('hidden', !closed);
+      wrap.classList.toggle('flex', closed);
+      btn.setAttribute('aria-expanded', String(closed));
+      btn.textContent = closed ? '絞込 ▴' : '絞込 ▾';
+    });
+
+    document.getElementById('ongoing-toggle-btn').addEventListener('click', () => {
+      state.ongoingOpen = !state.ongoingOpen;
+      document.getElementById('ongoing-toggle-btn').setAttribute('aria-expanded', String(state.ongoingOpen));
+      renderCalendar(cachedClusters);
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('fav-only-btn').addEventListener('click', () => {
+      state.favOnly = !state.favOnly;
+      renderAll();
+    });
+
+    document.getElementById('prev-month-btn').addEventListener('click', () => {
+      state.month--;
+      if (state.month < 1) { state.month = 12; state.year--; }
+      renderCalendar(cachedClusters);
+    });
+
+    document.getElementById('next-month-btn').addEventListener('click', () => {
+      state.month++;
+      if (state.month > 12) { state.month = 1; state.year++; }
+      renderCalendar(cachedClusters);
+    });
+
+    document.getElementById('prev-event-day-btn').addEventListener('click', () => {
+      const prev = findAdjacentEventDate(cachedClusters, state.selectedDate, -1);
+      if (prev) selectDate(prev);
+      else showToast('これより前の予定はありません');
+    });
+
+    document.getElementById('next-event-day-btn').addEventListener('click', () => {
+      const next = findAdjacentEventDate(cachedClusters, state.selectedDate, 1);
+      if (next) selectDate(next);
+      else showToast('これより先の予定はありません');
+    });
+
+    document.getElementById('reload-data-btn').addEventListener('click', () => loadSchedulesJson(true));
+    document.getElementById('retry-load-btn').addEventListener('click', () => loadSchedulesJson(true));
+
+    document.getElementById('export-month-ics-btn').addEventListener('click', () => {
+      const prefix = `${state.year}-${String(state.month).padStart(2, '0')}-`;
+      const recs = cachedClusters.activeRecords.filter(r => r.startDate.startsWith(prefix));
+      if (!recs.length) { showToast('この月の予定はありません'); return; }
+      downloadTextFile(`315schedule-${state.year}-${String(state.month).padStart(2, '0')}.ics`, buildIcsString(recs), 'text/calendar;charset=utf-8');
+      showToast(`${recs.length}件を.ics書き出ししました`);
+    });
+
+    document.getElementById('export-fav-ics-btn').addEventListener('click', () => {
+      const recs = cachedClusters.activeRecords.filter(r => isRecordFav(r));
+      if (!recs.length) { showToast('お気に入り登録された予定がありません'); return; }
+      downloadTextFile('315schedule-favorites.ics', buildIcsString(recs), 'text/calendar;charset=utf-8');
+      showToast(`お気に入り${recs.length}件を.ics書き出ししました`);
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      downloadTextFile('315schedule-export.json', JSON.stringify(dataset, null, 2), 'application/json;charset=utf-8');
+      showToast('JSONデータを書き出しました');
+    });
+
+    document.getElementById('reset-overrides-btn').addEventListener('click', () => {
+      state.splitGroups.clear();
+      state.manualMerges = [];
+      saveJson(STORAGE_KEYS.splitGroups, []);
+      saveJson(STORAGE_KEYS.manualMerges, []);
+      showToast('手動統合・解除の設定をリセットしました');
+      renderAll();
+    });
+
+    // Boot: render cached snapshot immediately (if any), then always fetch fresh data/schedules.json
+    renderAll();
+    loadSchedulesJson(false);
+  </script>
+</body>
+</html>

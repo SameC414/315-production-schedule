@@ -1,0 +1,88 @@
+name: Update Schedules and Deploy Pages
+
+on:
+  schedule:
+    # JST 00:15 / 12:15 / 18:15 (UTC = JST - 9h)
+    - cron: '15 15 * * *'
+    - cron: '15 3 * * *'
+    - cron: '15 9 * * *'
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest official SideM schedules
+        run: python3 scripts/fetch_schedules.py
+
+      - name: Commit data/schedules.json if events changed
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          with open('data/schedules.json', encoding='utf-8') as f:
+              new_data = json.load(f)
+          try:
+              old_raw = subprocess.check_output(['git', 'show', 'HEAD:data/schedules.json'], text=True)
+              old_data = json.loads(old_raw)
+              same = (old_data.get('events') == new_data.get('events')) and (old_data.get('sourceCounts') == new_data.get('sourceCounts'))
+          except subprocess.CalledProcessError:
+              same = False
+          print('EVENTS_CHANGED=' + ('false' if same else 'true'))
+          with open('events_changed.flag', 'w') as out:
+              out.write('0' if same else '1')
+          EOF
+          if [ "$(cat events_changed.flag)" = "1" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/schedules.json
+            git commit -m "chore: update SideM schedules ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push origin HEAD:main
+          else
+            echo "No event changes detected; skipping commit."
+          fi
+          rm -f events_changed.flag
+
+      - name: Build Pages artifact (_site)
+        run: |
+          rm -rf _site
+          mkdir -p _site/assets _site/data
+          cp index.html _site/
+          cp .nojekyll _site/
+          cp assets/styles.css _site/assets/
+          cp data/schedules.json _site/data/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: update-and-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
