@@ -293,6 +293,36 @@
       </div>
     </header>
 
+    <!-- Top 1-Week Deadline & Live Event Alert Banner -->
+    <section
+      id="urgent-alert-banner"
+      aria-label="1週間以内の締切・ライブ予定アラート"
+      class="rounded-2xl border p-3 sm:p-4 shadow-sm space-y-2.5"
+      style="background-color:color-mix(in srgb, var(--warning) 10%, var(--card)); border-color:color-mix(in srgb, var(--warning) 45%, var(--border));"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="alert-banner-icon" class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 text-white" style="background-color:#b45309;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <h2 id="alert-banner-heading" class="text-xs sm:text-sm font-bold leading-tight truncate">1週間以内の締切・ライブ予定</h2>
+          <span id="alert-count-badge" class="px-2 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap flex-shrink-0" style="background-color:#b45309;">0件</span>
+        </div>
+        <button
+          id="alert-toggle-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="alert-banner-list"
+          class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap flex-shrink-0"
+        >閉じる ▴</button>
+      </div>
+      <div id="alert-banner-list" class="space-y-2"></div>
+    </section>
+
     <!-- Data load error banner (inline, hidden unless fetch fails) -->
     <div id="load-error-banner" class="hidden rounded-2xl bg-[var(--card)] border border-[var(--error)] p-4 text-xs space-y-2">
       <div class="font-bold" style="color:var(--error);">スケジュールデータの読み込みに失敗しました</div>
@@ -491,6 +521,19 @@
       return `${m}/${d}`;
     }
 
+    function diffDays(isoA, isoB) {
+      const [ay, am, ad] = isoA.split('-').map(Number);
+      const [by, bm, bd] = isoB.split('-').map(Number);
+      return Math.round((Date.UTC(ay, am - 1, ad) - Date.UTC(by, bm - 1, bd)) / 86400000);
+    }
+
+    function subKindMeta(subKind) {
+      if (subKind === 'ticket_lottery') return { label: 'チケット抽選', alertLabel: 'チケット抽選締切', color: '#be123c', rank: 0 };
+      if (subKind === 'ticket_sale') return { label: 'チケット販売', alertLabel: 'チケット販売締切', color: '#c2410c', rank: 1 };
+      if (subKind === 'ticket_stream') return { label: '配信チケット', alertLabel: '配信チケット締切', color: '#6d28d9', rank: 2 };
+      return null;
+    }
+
     function formatFetchedAt(iso) {
       if (!iso) return '未取得';
       try {
@@ -523,6 +566,9 @@
         if (host.includes('eeo.today') || host.includes('eeo-store')) return 'eeo';
         if (host.includes('idolmaster-official')) return 'ポータル';
         if (host.includes('lantis')) return 'Lantis';
+        if (host.includes('asobiticket')) return '受付ページ';
+        if (host.includes('asobistage')) return 'ASOBI STAGE';
+        if (host.includes('eplus.jp')) return 'イープラス';
         if (host.includes('asobistore')) return 'ASOBI STORE';
         return fallback || '公式特設';
       } catch (_) {
@@ -548,6 +594,7 @@
       categoryFilter: 'すべて',
       favOnly: false,
       settingsOpen: false,
+      alertOpen: true,
       ongoingOpen: true,
       expandedAccordions: {},
       favorites: new Set(loadJson(STORAGE_KEYS.favorites, [])),
@@ -738,6 +785,11 @@
         return rank(x.source) - rank(y.source);
       });
       orderedItems.forEach(it => {
+        const sk = subKindMeta(it.subKind);
+        if (sk && it.externalUrl) {
+          const lbl = hostLabel(it.externalUrl, '受付ページ');
+          pushLink(it.externalUrl, `${lbl} ↗`, sk.color);
+        }
         const srcMeta = dataset.sources[it.source] || { name: it.source, color: '#475569' };
         let lbl = `${srcMeta.name} ↗`;
         let col = srcMeta.color;
@@ -745,7 +797,7 @@
           try {
             const h = new URL(it.url).hostname.replace(/^www\./, '');
             if (h.includes('idolmaster-official.jp')) {
-              lbl = 'ポータル ↗';
+              lbl = sk ? '公式お知らせ ↗' : 'ポータル ↗';
               col = '#009b82';
             } else if (h.includes('lantis.jp')) {
               lbl = 'Lantis ↗';
@@ -772,6 +824,8 @@
         startDate: items[0].startDate,
         endDate: items[0].endDate,
         isMultiDay: items[0].isMultiDay,
+        subKind: items[0].subKind || '',
+        endTime: items[0].endTime || '',
         title: repTitle,
         timeText: bestTime,
         venue,
@@ -900,8 +954,10 @@
         if (state.sourceFilter !== 'all' && !rec.sourceIds.includes(state.sourceFilter)) return false;
         if (state.categoryFilter !== 'すべて' && rec.category !== state.categoryFilter) return false;
         if (q) {
+          const sk = subKindMeta(rec.subKind);
           const hay = [
-            rec.title, rec.venue, rec.description, rec.category,
+            rec.title, rec.venue, rec.description, rec.category, rec.timeText,
+            sk ? sk.label : '',
             ...rec.catalogCodes,
             ...rec.items.map(it => `${it.title} ${it.description} ${it.venue}`)
           ].join(' ').toLowerCase();
@@ -930,17 +986,17 @@
     // =========================================================================
     // 4. GOOGLE CALENDAR LINK & .ICS EXPORT
     // =========================================================================
+    function addDaysIso(iso, days) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      dt.setUTCDate(dt.getUTCDate() + days);
+      return dt.toISOString().slice(0, 10);
+    }
+
     function buildGoogleCalendarUrl(rec) {
       const ymd = rec.startDate.replace(/-/g, '');
-      const nextDateObj = new Date(rec.startDate + 'T00:00:00+09:00');
-      nextDateObj.setDate(nextDateObj.getDate() + 1);
-      const endYmd = rec.isMultiDay
-        ? (() => {
-            const ed = new Date(rec.endDate + 'T00:00:00+09:00');
-            ed.setDate(ed.getDate() + 1);
-            return ed.toISOString().slice(0, 10).replace(/-/g, '');
-          })()
-        : nextDateObj.toISOString().slice(0, 10).replace(/-/g, '');
+      const endIsoExclusive = addDaysIso(rec.isMultiDay ? (rec.endDate || rec.startDate) : rec.startDate, 1);
+      const endYmd = endIsoExclusive.replace(/-/g, '');
 
       let datesParam = `${ymd}/${endYmd}`;
       const tm = /(\d{1,2}):(\d{2})/.exec(rec.timeText || '');
@@ -1192,6 +1248,180 @@
       `).join('');
     }
 
+    function urgencyColor(daysLeft) {
+      if (daysLeft <= 0) return '#dc2626';
+      if (daysLeft <= 3) return '#c2410c';
+      return '#b45309';
+    }
+
+    function renderAlertBanner(model) {
+      const banner = document.getElementById('urgent-alert-banner');
+      const iconEl = document.getElementById('alert-banner-icon');
+      const badgeEl = document.getElementById('alert-count-badge');
+      const toggleBtn = document.getElementById('alert-toggle-btn');
+      const listEl = document.getElementById('alert-banner-list');
+
+      if (!state.isLoaded && !dataset.events.length) {
+        badgeEl.textContent = '読込中';
+        toggleBtn.setAttribute('aria-expanded', String(state.alertOpen));
+        toggleBtn.textContent = state.alertOpen ? '閉じる ▴' : '開く ▾';
+        listEl.classList.toggle('hidden', !state.alertOpen);
+        listEl.innerHTML = `<div class="rounded-xl p-2.5 bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">最新データを読み込み中…</div>`;
+        return;
+      }
+
+      const alerts = [];
+
+      // 1) Ongoing period events & live ticket periods ending within 7 days
+      for (const og of model.ongoing) {
+        const daysLeft = diffDays(og.endDate, TODAY_STR);
+        if (daysLeft < 0 || daysLeft > 7) continue;
+        const sk = subKindMeta(og.subKind);
+        alerts.push({
+          daysLeft,
+          priority: sk ? (og.subKind === 'ticket_stream' ? 1 : 0) : 3,
+          isLive: false,
+          typeLabel: sk ? sk.alertLabel : '期間イベント終了間近',
+          typeColor: sk ? sk.color : '#0f766e',
+          title: og.title,
+          startDate: og.startDate,
+          endDate: og.endDate,
+          endTime: og.endTime || '',
+          venue: og.venue || '',
+          links: og.links,
+          calRec: og,
+          jumpDate: og.endDate
+        });
+      }
+
+      // 2) Live / Event schedules starting or ongoing within 7 days (collapse consecutive days)
+      const liveCandidates = model.autoMergedRecords
+        .filter(r => r.category === 'ライブ・イベント')
+        .map(r => ({ norm: normalizeTitle(r.title), rec: r }))
+        .sort((a, b) => (a.norm < b.norm ? -1 : a.norm > b.norm ? 1 : (a.rec.startDate < b.rec.startDate ? -1 : 1)));
+
+      const liveGroups = [];
+      for (const { norm, rec } of liveCandidates) {
+        const prev = liveGroups.length ? liveGroups[liveGroups.length - 1] : null;
+        if (prev && prev.norm === norm && diffDays(rec.startDate, prev.endDate) <= 1) {
+          if (rec.endDate > prev.endDate) prev.endDate = rec.endDate;
+          if (!prev.venue && rec.venue) prev.venue = rec.venue;
+          for (const l of rec.links) {
+            if (!prev.links.some(x => x.url === l.url)) prev.links.push(l);
+          }
+          prev.calRec = {
+            ...prev.calRec,
+            endDate: prev.endDate,
+            isMultiDay: prev.endDate !== prev.startDate,
+            venue: prev.venue,
+            links: prev.links
+          };
+        } else {
+          liveGroups.push({
+            norm,
+            startDate: rec.startDate,
+            endDate: rec.endDate || rec.startDate,
+            title: rec.title,
+            venue: rec.venue || '',
+            links: [...rec.links],
+            calRec: { ...rec, links: [...rec.links] }
+          });
+        }
+      }
+
+      for (const g of liveGroups) {
+        const dStart = diffDays(g.startDate, TODAY_STR);
+        const dEnd = diffDays(g.endDate, TODAY_STR);
+        const inWindow = (dStart >= 0 && dStart <= 7) || (dEnd >= 0 && dEnd <= 7) || (dStart <= 0 && dEnd >= 0);
+        if (!inWindow) continue;
+        const daysLeft = dStart <= 0 ? 0 : dStart;
+        alerts.push({
+          daysLeft,
+          priority: 2,
+          isLive: true,
+          typeLabel: daysLeft === 0 ? '本日開催' : 'ライブ間近',
+          typeColor: '#0284c7',
+          title: g.title,
+          startDate: g.startDate,
+          endDate: g.endDate,
+          endTime: '',
+          venue: g.venue,
+          links: g.links,
+          calRec: g.calRec,
+          jumpDate: dStart < 0 ? TODAY_STR : g.startDate
+        });
+      }
+
+      alerts.sort((a, b) =>
+        (a.daysLeft - b.daysLeft) ||
+        (a.priority - b.priority) ||
+        (a.endDate < b.endDate ? -1 : a.endDate > b.endDate ? 1 : 0)
+      );
+
+      // Update banner theme color by urgency
+      let themeColor = '#0f766e';
+      if (alerts.length > 0) {
+        themeColor = urgencyColor(alerts[0].daysLeft);
+      }
+      banner.style.backgroundColor = `color-mix(in srgb, ${themeColor} ${alerts.length ? '10%' : '7%'}, var(--card))`;
+      banner.style.borderColor = `color-mix(in srgb, ${themeColor} 42%, var(--border))`;
+      iconEl.style.backgroundColor = themeColor;
+      badgeEl.style.backgroundColor = themeColor;
+      badgeEl.textContent = `${alerts.length}件`;
+
+      toggleBtn.setAttribute('aria-expanded', String(state.alertOpen));
+      toggleBtn.textContent = state.alertOpen ? '閉じる ▴' : '開く ▾';
+      listEl.classList.toggle('hidden', !state.alertOpen);
+
+      if (!alerts.length) {
+        const nextTicket = model.ongoing
+          .filter(og => og.subKind && diffDays(og.endDate, TODAY_STR) > 7)
+          .sort((a, b) => (a.endDate < b.endDate ? -1 : 1))[0];
+        const nextLive = liveGroups
+          .filter(g => diffDays(g.startDate, TODAY_STR) > 7)
+          .sort((a, b) => (a.startDate < b.startDate ? -1 : 1))[0];
+        const nextItem = (nextTicket && (!nextLive || nextTicket.endDate <= nextLive.startDate))
+          ? { label: `次のチケット締切：${formatShortDate(nextTicket.endDate)}（あと${diffDays(nextTicket.endDate, TODAY_STR)}日）`, title: nextTicket.title, dt: nextTicket.endDate }
+          : nextLive
+            ? { label: `次のライブ予定：${formatShortDate(nextLive.startDate)}（あと${diffDays(nextLive.startDate, TODAY_STR)}日）`, title: nextLive.title, dt: nextLive.startDate }
+            : null;
+        listEl.innerHTML = `
+          <div class="rounded-xl p-2.5 bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-semibold text-[var(--muted-foreground)]">現在、1週間以内に締切・開催を迎える期間イベントやライブ予定はありません。</span>
+              ${nextItem ? `<div class="mt-0.5 font-bold text-[var(--foreground)] break-words">${escapeHtml(nextItem.label)} ${escapeHtml(nextItem.title)}</div>` : ''}
+            </div>
+            ${nextItem ? `<button type="button" onclick="selectDate('${nextItem.dt}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap flex-shrink-0">日付を見る</button>` : ''}
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = alerts.map(a => {
+        const uCol = urgencyColor(a.daysLeft);
+        const countdownLabel = a.daysLeft === 0
+          ? (a.isLive ? '本日開催！' : '本日締切！')
+          : `あと${a.daysLeft}日`;
+        const dateRangeText = a.isLive
+          ? `${a.startDate === a.endDate ? formatShortDate(a.startDate) : `${formatShortDate(a.startDate)}〜${formatShortDate(a.endDate)}`} 開催`
+          : `${formatShortDate(a.startDate)}〜${formatShortDate(a.endDate)}${a.endTime ? ` ${a.endTime}まで` : ''}`;
+        const gcalUrl = buildGoogleCalendarUrl(a.calRec);
+        return `
+          <div class="rounded-xl p-2.5 sm:p-3 bg-[var(--card)] border border-[var(--border)] space-y-1.5" style="border-left:4px solid ${uCol};">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full font-bold text-white whitespace-nowrap" style="background-color:${uCol};">${escapeHtml(countdownLabel)}</span>
+              <span class="px-2 py-0.5 rounded-full font-bold text-white whitespace-nowrap" style="background-color:${a.typeColor};">${escapeHtml(a.typeLabel)}</span>
+              <span class="font-semibold text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(dateRangeText)}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold leading-snug break-words">${escapeHtml(a.title)}</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${a.links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold text-white hover:opacity-90 whitespace-nowrap" style="background-color:${l.color};">${escapeHtml(l.label)}</a>`).join('')}
+              <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap">Googleカレンダー ↗</a>
+              <button type="button" onclick="selectDate('${a.jumpDate}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">日付を見る</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
     function renderCalendar(model) {
       document.getElementById('month-heading').textContent = `${state.year}年${state.month}月`;
       const monthPrefix = `${state.year}-${String(state.month).padStart(2, '0')}-`;
@@ -1204,6 +1434,14 @@
         if (!byDate.has(r.startDate)) byDate.set(r.startDate, []);
         byDate.get(r.startDate).push(r);
       }
+
+      const deadlineDates = new Set();
+      for (const og of filterRecords(model.ongoing)) {
+        if (og.subKind && og.endDate && og.endDate.startsWith(monthPrefix)) {
+          deadlineDates.add(og.endDate);
+        }
+      }
+
       const monthActiveCount = filtered.filter(r => r.startDate.startsWith(monthPrefix)).length;
       const monthRawCount = rawFiltered.filter(r => r.startDate.startsWith(monthPrefix)).length;
       document.getElementById('month-summary-badge').textContent = state.mergeOn && monthRawCount > monthActiveCount
@@ -1225,6 +1463,7 @@
         const dayRecs = byDate.get(dtStr) || [];
         const isToday = dtStr === TODAY_STR;
         const isSel = dtStr === state.selectedDate;
+        const hasDeadline = deadlineDates.has(dtStr);
 
         const dotColors = [];
         dayRecs.forEach(r => r.sourceIds.forEach(sid => {
@@ -1234,7 +1473,7 @@
 
         const hasMerged = dayRecs.some(r => r.isMerged);
         html += `
-          <button type="button" onclick="selectDate('${dtStr}')" class="cal-day-btn ${isToday ? 'is-today' : ''} ${isSel ? 'is-selected' : ''}" aria-label="${formatJapaneseDate(dtStr)} ${dayRecs.length}件">
+          <button type="button" onclick="selectDate('${dtStr}')" class="cal-day-btn ${isToday ? 'is-today' : ''} ${isSel ? 'is-selected' : ''}" aria-label="${formatJapaneseDate(dtStr)} ${dayRecs.length}件${hasDeadline ? ' チケット締切あり' : ''}">
             <span class="text-xs font-bold leading-none" style="color:${numColor};">${d}</span>
             ${dayRecs.length ? `
               <div class="flex items-center justify-center gap-0.5">
@@ -1242,6 +1481,7 @@
               </div>
               <span class="text-xs font-bold leading-none px-1 py-0.5 rounded" style="${hasMerged ? 'background:color-mix(in srgb,#0d9f7e 18%,transparent);color:#0f766e;' : 'background:var(--secondary);color:var(--secondary-foreground);'}">${dayRecs.length}件</span>
             ` : ''}
+            ${hasDeadline ? `<span class="text-xs font-bold leading-none px-1 py-0.5 rounded text-white whitespace-nowrap" style="background-color:#be123c;">締切</span>` : ''}
           </button>`;
       }
       const trailing = (7 - ((startDow + daysInMonth) % 7)) % 7;
@@ -1250,26 +1490,48 @@
       }
       document.getElementById('calendar-grid').innerHTML = html;
 
-      const activeOngoing = model.ongoing.filter(og => og.startDate <= state.selectedDate && og.endDate >= state.selectedDate);
-      document.getElementById('ongoing-heading').textContent = `開催中の期間イベント（${formatShortDate(state.selectedDate)} 時点：${activeOngoing.length}件）`;
+      const activeOngoing = model.ongoing
+        .filter(og => og.startDate <= state.selectedDate && og.endDate >= state.selectedDate)
+        .sort((a, b) => {
+          const ra = subKindMeta(a.subKind) ? subKindMeta(a.subKind).rank : 3;
+          const rb = subKindMeta(b.subKind) ? subKindMeta(b.subKind).rank : 3;
+          return (ra - rb) || (a.endDate < b.endDate ? -1 : a.endDate > b.endDate ? 1 : 0);
+        });
+      document.getElementById('ongoing-heading').textContent = `開催中の期間イベント・チケット受付（${formatShortDate(state.selectedDate)} 時点：${activeOngoing.length}件）`;
       document.getElementById('ongoing-chevron').textContent = state.ongoingOpen ? '▴' : '▾';
       const ogList = document.getElementById('ongoing-list');
       ogList.classList.toggle('hidden', !state.ongoingOpen);
       if (!activeOngoing.length) {
-        ogList.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-1">この日に開催中の長期コラボ・期間イベントはありません。</div>`;
+        ogList.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] py-1">この日に開催中の期間イベント・チケット受付はありません。</div>`;
       } else {
-        ogList.innerHTML = activeOngoing.map(og => `
-          <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--border)] space-y-1.5">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="px-1.5 py-0.5 rounded font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)]">${formatShortDate(og.startDate)}〜${formatShortDate(og.endDate)}</span>
-              <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(og.category)}</span>
+        ogList.innerHTML = activeOngoing.map(og => {
+          const sk = subKindMeta(og.subKind);
+          const daysLeft = diffDays(og.endDate, TODAY_STR);
+          const remBadge = (daysLeft >= 0 && daysLeft <= 14)
+            ? (daysLeft <= 7
+              ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:${urgencyColor(daysLeft)};">${daysLeft === 0 ? (sk ? '本日締切' : '本日終了') : `あと${daysLeft}日`}</span>`
+              : `<span class="px-1.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="background:color-mix(in srgb,var(--warning) 18%,transparent);color:var(--foreground);">あと${daysLeft}日</span>`)
+            : '';
+          const gcalUrl = buildGoogleCalendarUrl(og);
+          return `
+          <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--border)] space-y-1.5" ${sk ? `style="border-left:3px solid ${sk.color};"` : ''}>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="px-1.5 py-0.5 rounded font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">${formatShortDate(og.startDate)}〜${formatShortDate(og.endDate)}</span>
+                ${og.endTime ? `<span class="text-[var(--muted-foreground)] whitespace-nowrap">${escapeHtml(og.endTime)}まで</span>` : ''}
+                ${remBadge}
+              </div>
+              ${sk
+                ? `<span class="px-1.5 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:${sk.color};">${escapeHtml(sk.label)}</span>`
+                : `<span class="text-[var(--muted-foreground)] truncate">${escapeHtml(og.category)}</span>`}
             </div>
             <div class="text-xs font-bold leading-snug break-words">${escapeHtml(og.title)}</div>
             <div class="flex flex-wrap gap-1.5">
               ${og.links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-bold text-white hover:opacity-90 whitespace-nowrap" style="background-color:${l.color};">${escapeHtml(l.label)}</a>`).join('')}
+              <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap">Googleカレンダー ↗</a>
             </div>
-          </div>
-        `).join('');
+          </div>`;
+        }).join('');
       }
     }
 
@@ -1278,12 +1540,21 @@
       const fav = isRecordFav(rec);
       const srcCount = rec.sourceIds.length;
       const gcalUrl = buildGoogleCalendarUrl(rec);
+      const sk = subKindMeta(rec.subKind);
+      const jumpDt = (rec.isMultiDay && rec.startDate < TODAY_STR && rec.endDate >= TODAY_STR) ? TODAY_STR : rec.startDate;
+      const daysLeft = rec.isMultiDay ? diffDays(rec.endDate, TODAY_STR) : -1;
+      const remBadge = (rec.isMultiDay && daysLeft >= 0 && daysLeft <= 14)
+        ? (daysLeft <= 7
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:${urgencyColor(daysLeft)};">${daysLeft === 0 ? (sk ? '本日締切' : '本日終了') : `あと${daysLeft}日`}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="background:color-mix(in srgb,var(--warning) 18%,transparent);color:var(--foreground);">あと${daysLeft}日</span>`)
+        : '';
 
       const badgeRow = `
         <div class="flex items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-            ${showDateBadge ? `<button type="button" onclick="selectDate('${rec.startDate}')" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer hover:opacity-80 whitespace-nowrap">${formatShortDate(rec.startDate)}</button>` : ''}
-            <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">${escapeHtml(rec.category)}</span>
+            ${showDateBadge ? `<button type="button" onclick="selectDate('${jumpDt}')" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer hover:opacity-80 whitespace-nowrap">${rec.isMultiDay ? `${formatShortDate(rec.startDate)}〜${formatShortDate(rec.endDate)}` : formatShortDate(rec.startDate)}</button>` : ''}
+            ${sk ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:${sk.color};">${escapeHtml(sk.label)}</span>` : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">${escapeHtml(rec.category)}</span>`}
+            ${remBadge}
             ${rec.isMerged ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="background:color-mix(in srgb,#0d9f7e 18%,transparent);color:#0f766e;">${srcCount > 1 ? `${srcCount}社統合（${rec.items.length}件）` : `${rec.items.length}版統合`}</span>` : (() => {
               const s = dataset.sources[rec.sourceIds[0]] || { name: rec.sourceIds[0], color: '#475569' };
               return `<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:${s.color};">${escapeHtml(s.name)}</span>`;
@@ -1371,7 +1642,7 @@
           <div class="space-y-1">
             <h3 class="text-sm font-bold leading-snug break-words">${escapeHtml(rec.title)}</h3>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
-              ${rec.timeText ? `<span><strong>時間：</strong>${escapeHtml(rec.timeText)}</span>` : ''}
+              ${rec.timeText ? `<span><strong>${rec.isMultiDay ? '期間：' : '時間：'}</strong>${escapeHtml(rec.timeText)}</span>` : ''}
               ${rec.venue ? `<span class="break-words"><strong>場所：</strong>${escapeHtml(rec.venue)}</span>` : ''}
             </div>
           </div>
@@ -1405,8 +1676,9 @@
       if (q) {
         stepper.classList.add('hidden');
         heading.textContent = `検索結果：「${q}」`;
-        const matches = filtered.sort((a, b) => a.startDate < b.startDate ? -1 : 1);
-        sub.textContent = `${matches.length}件ヒット（全期間・${state.mergeOn ? '重複統合 ON' : '重複統合 OFF'}）`;
+        const ogMatches = filterRecords(model.ongoing);
+        const matches = [...filtered, ...ogMatches].sort((a, b) => a.startDate < b.startDate ? -1 : 1);
+        sub.textContent = `${matches.length}件ヒット（全期間・期間イベント含む・${state.mergeOn ? '重複統合 ON' : '重複統合 OFF'}）`;
         listEl.innerHTML = matches.length
           ? matches.slice(0, 60).map(r => renderEventCard(r, true)).join('')
           : `<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center text-xs text-[var(--muted-foreground)] space-y-2">
@@ -1456,6 +1728,7 @@
       const model = computeScheduleModel();
       renderHeaderAndSettings(model);
       renderFilterPills();
+      renderAlertBanner(model);
       renderQuickJumpPills(model);
       renderCalendar(model);
       renderAgenda(model);
@@ -1517,7 +1790,8 @@
     }
 
     function exportSingleIcs(recId) {
-      const rec = cachedClusters.activeRecords.find(r => r.id === recId);
+      const rec = cachedClusters.activeRecords.find(r => r.id === recId)
+        || cachedClusters.ongoing.find(r => r.id === recId);
       if (!rec) return;
       downloadTextFile(`315schedule-${rec.startDate}.ics`, buildIcsString([rec]), 'text/calendar;charset=utf-8');
       showToast('.icsファイルをダウンロードしました');
@@ -1543,6 +1817,11 @@
       state.settingsOpen = !state.settingsOpen;
       document.getElementById('settings-panel').classList.toggle('hidden', !state.settingsOpen);
       document.getElementById('settings-toggle-btn').setAttribute('aria-expanded', String(state.settingsOpen));
+    });
+
+    document.getElementById('alert-toggle-btn').addEventListener('click', () => {
+      state.alertOpen = !state.alertOpen;
+      renderAlertBanner(cachedClusters);
     });
 
     document.getElementById('mobile-filter-toggle').addEventListener('click', () => {
@@ -1607,7 +1886,7 @@
     });
 
     document.getElementById('export-fav-ics-btn').addEventListener('click', () => {
-      const recs = cachedClusters.activeRecords.filter(r => isRecordFav(r));
+      const recs = [...cachedClusters.activeRecords, ...cachedClusters.ongoing].filter(r => isRecordFav(r));
       if (!recs.length) { showToast('お気に入り登録された予定がありません'); return; }
       downloadTextFile('315schedule-favorites.ics', buildIcsString(recs), 'text/calendar;charset=utf-8');
       showToast(`お気に入り${recs.length}件を.ics書き出ししました`);

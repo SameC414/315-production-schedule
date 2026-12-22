@@ -17,6 +17,7 @@ import html as html_lib
 import json
 import pathlib
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -24,6 +25,20 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 USER_AGENT = "Mozilla/5.0 (compatible; 315ScheduleBot/1.0; +https://github.com/SameC414/315-production-schedule)"
 CATALOG_RE = re.compile(r"(?<![A-Za-z0-9])(LA[A-Z]{2}-\d{4,6})(?![A-Za-z0-9])", re.IGNORECASE)
 CMS_PATH_RE = re.compile(r"^cms_content/[^\s]+\.html$", re.IGNORECASE)
+
+TICKET_TITLE_KWS = ("先行", "チケット", "抽選", "一般発売", "開催決定", "受付開始", "販売開始", "申込")
+TICKET_SKIP_KWS = ("グッズ", "物販", "生配信", "告知まとめ", "舞台挨拶", "続映", "カレーパン", "業務報告書")
+PERIOD_LABEL_RE = re.compile(
+    r"^[★✦■◆●▼◇・]?\s*(?:チケット)?(?:抽選)?(?:先行)?(?:受付期間|申込期間|申込み期間|応募期間|販売期間)(?:[：:].*)?$"
+)
+DATE_RANGE_RE = re.compile(
+    r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日[^\n～〜~]*?[～〜~]\s*(?:(\d{4})年\s*)?(\d{1,2})月\s*(\d{1,2})日(?:\s*[\(（][^\)）]*[\)）])?(?:\s*(\d{1,2}\s*[:：]\s*\d{2}))?"
+)
+TIER_HEADING_RE = re.compile(
+    r"(アソビストア[^\n。、]{0,20}先行|一般会員先行|プレミアム会員[^\n。、]{0,12}先行|[^\n。、]{0,16}最速先行|CD封入先行|プレイガイド[^\n。、]{0,12}先行|一般発売[^\n。、]{0,14}|配信チケット[^\n。、]{0,8}|現地チケット[^\n。、]{0,8})"
+)
+STOP_RE = re.compile(r"(長野|幕張|東京|大阪|横浜|名古屋|神戸|福岡)公演")
+DIRECT_TICKET_URL_RE = re.compile(r"https?://(?:asobiticket\d*\.asobistore\.jp|asobistage\.asobistore\.jp|eplus\.jp)[^\s\"'<>）)]+")
 
 OUT_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "schedules.json"
 
@@ -311,7 +326,270 @@ def fetch_lantis_events(range_start: str) -> list[dict]:
                 "repeat": False,
             }
         )
-    print(f"[lantis-event] {len(results)} items >= {range_start}")
+
+        # Also extract multi-day ticket lottery/application period inside Lantis event_box
+        lines = [ln.strip() for ln in plain.splitlines() if ln.strip()]
+        for li, ln in enumerate(lines):
+            if not PERIOD_LABEL_RE.match(ln):
+                continue
+            block = " ".join(lines[li : li + 3])
+            dm_r = DATE_RANGE_RE.search(block)
+            if not dm_r:
+                continue
+            sy, sm, sd = int(dm_r.group(1)), int(dm_r.group(2)), int(dm_r.group(3))
+            ey = int(dm_r.group(4)) if dm_r.group(4) else (sy + 1 if int(dm_r.group(5)) < sm else sy)
+            em, ed = int(dm_r.group(5)), int(dm_r.group(6))
+            end_t = (dm_r.group(7) or "").replace("：", ":").replace(" ", "")
+            s_str = f"{sy:04d}-{sm:02d}-{sd:02d}"
+            e_str = f"{ey:04d}-{em:02d}-{ed:02d}"
+            if s_str == e_str or e_str < range_start:
+                continue
+            eplus_m = DIRECT_TICKET_URL_RE.search(" ".join(lines[max(0, li - 3) : li + 5]))
+            results.append(
+                {
+                    "id": f"lantis-tkt-{idx}-{s_str}-{e_str}",
+                    "source": "lantis",
+                    "startDate": s_str,
+                    "endDate": e_str,
+                    "isMultiDay": True,
+                    "subKind": "ticket_lottery",
+                    "endTime": end_t,
+                    "timeText": f"{sm}/{sd}〜{em}/{ed}" + (f" {end_t}まで" if end_t else ""),
+                    "title": f"【チケット抽選】{title}",
+                    "rawTitle": title,
+                    "category": "ライブ・イベント",
+                    "rawCategory": "チケット受付",
+                    "venue": venue,
+                    "description": desc,
+                    "url": url,
+                    "externalUrl": eplus_m.group(0) if eplus_m else "",
+                    "catalogCode": extract_catalog(plain),
+                    "repeat": False,
+                }
+            )
+    print(f"[lantis-event] {len(results)} items (incl. ticket periods) >= {range_start}")
+    return results
+
+
+def _extract_live_name(article_title: str) -> str:
+    t = unicodedata.normalize("NFKC", article_title or "").strip()
+    if "SideMF@NFES" in t or "Wanna step in" in t or "F@NTASTIC BATTLE FES" in t:
+        return "F＠NTASTIC BATTLE FES ～Wanna step in～"
+    m_d = re.search(r"『([^』]{4,80})』", t)
+    if m_d:
+        return m_d.group(1).strip()
+    m_s = re.search(r"「([^」]{4,80})」", t)
+    if m_s:
+        return m_s.group(1).strip()
+    return re.sub(r"^【[^】]+】\s*", "", t)[:52].strip()
+
+
+def _canon_key_part(s: str) -> str:
+    n = unicodedata.normalize("NFKC", s or "").lower()
+    return re.sub(r"[\s\u3000()（）【】・:：~～\-_]+", "", n)
+
+
+def fetch_portal_ticket_periods(range_start: str) -> list[dict]:
+    token_data = json.loads(
+        http_get("https://cmsapi-frontend.idolmaster-official.jp/sitern/api/cmsbase/Token/get")
+    )
+    token = token_data["data"]["token"]
+    params = urllib.parse.urlencode(
+        {
+            "site": "jp",
+            "ip": "idolmaster",
+            "token": token,
+            "sort": "desc",
+            "limit": "80",
+            "data": json.dumps({"category": ["NEWS"], "brand": ["SIDEM"]}),
+        }
+    )
+    payload = json.loads(
+        http_get(f"https://cmsapi-frontend.idolmaster-official.jp/sitern/api/idolmaster/Article/list?{params}")
+    )
+    articles = (payload.get("data") or {}).get("article_list") or []
+
+    candidates: list[dict] = []
+    for a in articles:
+        title = strip_html(a.get("title") or "").replace("\n", " ")
+        subcats = [s.get("name", "") for s in (a.get("categories") or {}).get("subcategory") or []]
+        if "ライブ・イベント" not in subcats:
+            continue
+        if not any(k in title for k in TICKET_TITLE_KWS):
+            continue
+        if any(bad in title for bad in TICKET_SKIP_KWS) and not any(
+            tk in title for tk in ("先行", "チケット", "一般発売", "開催決定")
+        ):
+            continue
+        url = re.sub(r"\.html$", "", (a.get("url") or "").strip())
+        if not url:
+            continue
+        candidates.append({"url": url, "title": title, "id": str(a.get("_id") or ""), "dspdate": a.get("dspdate") or ""})
+        if len(candidates) >= 25:
+            break
+
+    raw_periods: list[dict] = []
+    for cand in candidates:
+        try:
+            html_body = http_get(cand["url"])
+        except Exception as err:
+            print(f"[portal-ticket] skip {cand['url']}: {err}")
+            continue
+        nd_m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html_body, re.S)
+        if not nd_m:
+            continue
+        try:
+            page_data = json.loads(nd_m.group(1))["props"]["pageProps"]["data"]
+        except (KeyError, ValueError):
+            continue
+        lines = [ln.strip() for ln in strip_html(page_data.get("content") or "").splitlines() if ln.strip()]
+        live_name = _extract_live_name(cand["title"])
+        title_stops = STOP_RE.findall(cand["title"])
+        default_stop = (title_stops[0] + "公演") if len(set(title_stops)) == 1 else ""
+
+        for idx, ln in enumerate(lines):
+            if not PERIOD_LABEL_RE.match(ln):
+                continue
+            block = " ".join(lines[idx : idx + 3])
+            dm = DATE_RANGE_RE.search(block)
+            if not dm:
+                continue
+            sy, sm, sd = int(dm.group(1)), int(dm.group(2)), int(dm.group(3))
+            ey = int(dm.group(4)) if dm.group(4) else (sy + 1 if int(dm.group(5)) < sm else sy)
+            em, ed = int(dm.group(5)), int(dm.group(6))
+            end_time = (dm.group(7) or "").replace("：", ":").replace(" ", "")
+            start_str = f"{sy:04d}-{sm:02d}-{sd:02d}"
+            end_str = f"{ey:04d}-{em:02d}-{ed:02d}"
+            if start_str == end_str or end_str < range_start:
+                continue
+
+            # Look back across short heading lines for tier name & stop qualifier
+            prev_lines = lines[max(0, idx - 12) : idx]
+            tier = ""
+            stop = ""
+            for pl in reversed(prev_lines):
+                if not stop:
+                    sm_hit = STOP_RE.search(pl)
+                    if sm_hit and len(pl) <= 45:
+                        stop = sm_hit.group(1) + "公演"
+                if not tier and len(pl) <= 38 and "。" not in pl and "、" not in pl:
+                    # Skip generic section wrappers
+                    if pl.strip() in ("現地チケット情報", "チケット情報", "チケット販売情報", "販売情報"):
+                        continue
+                    tm = TIER_HEADING_RE.search(pl)
+                    if tm:
+                        tier = tm.group(1).strip("◆★✦■●▼◇・ ")
+            # Direct reception link within next 6 lines
+            direct_url = ""
+            for nl in lines[idx + 1 : idx + 7]:
+                um = DIRECT_TICKET_URL_RE.search(nl)
+                if um:
+                    direct_url = um.group(0).rstrip(".,、。")
+                    break
+
+            if not stop:
+                stop = default_stop
+            used_fallback_tier = False
+            if not tier:
+                used_fallback_tier = True
+                if "asobistage" in direct_url:
+                    tier = "配信チケット"
+                elif any("配信チケット" in pl for pl in prev_lines[-3:]):
+                    tier = "配信チケット"
+                elif "一般発売" in cand["title"]:
+                    tier = "一般発売(先着)"
+                elif "先行" in cand["title"]:
+                    tier = "先行受付"
+                else:
+                    tier = "チケット受付"
+            # Normalize generic 配信チケット情報 -> 配信チケット
+            tier = re.sub(r"情報$", "", tier).strip()
+
+            if "先行" in tier or "抽選" in tier:
+                sub_kind = "ticket_lottery"
+                prefix = "【チケット抽選】"
+            elif "配信" in tier:
+                sub_kind = "ticket_stream"
+                prefix = "【配信チケット】"
+            else:
+                sub_kind = "ticket_sale"
+                prefix = "【チケット販売】"
+
+            parts = [live_name]
+            if stop and stop not in live_name:
+                parts.append(stop)
+            if tier and tier not in live_name:
+                parts.append(tier)
+            full_title = prefix + " ".join(parts)
+
+            time_text = f"{sm}/{sd}〜{em}/{ed}" + (f" {end_time}まで" if end_time else "")
+            desc = f"{tier}（{start_str}〜{end_str}" + (f" {end_time}まで" if end_time else "") + "）。詳細は公式ニュースまたは受付ページをご確認ください。"
+
+            raw_periods.append(
+                {
+                    "id": f"portal-tkt-{cand['id']}-{start_str}-{end_str}-{len(raw_periods)}",
+                    "source": "portal",
+                    "startDate": start_str,
+                    "endDate": end_str,
+                    "isMultiDay": True,
+                    "subKind": sub_kind,
+                    "endTime": end_time,
+                    "timeText": time_text,
+                    "title": full_title,
+                    "rawTitle": cand["title"],
+                    "category": "ライブ・イベント",
+                    "rawCategory": "チケット受付",
+                    "venue": stop,
+                    "description": clean_description(desc, 240),
+                    "url": cand["url"],
+                    "externalUrl": direct_url,
+                    "catalogCode": "",
+                    "repeat": False,
+                    "_dedupKey": (
+                        _canon_key_part(live_name),
+                        _canon_key_part(stop),
+                        start_str,
+                        end_str,
+                        _canon_key_part(tier),
+                    ),
+                    "_isFallback": used_fallback_tier,
+                    "_tierLen": len(tier),
+                    "_dspdate": cand["dspdate"],
+                }
+            )
+
+    # Deduplicate across repeat/reminder news articles (prefer non-fallback, direct reception URL & newer article)
+    chosen: dict[tuple, dict] = {}
+    for item in raw_periods:
+        dk = item["_dedupKey"]
+        prev = chosen.get(dk)
+        if prev is None:
+            chosen[dk] = item
+        else:
+            prev_score = (0 if prev["_isFallback"] else 1, 1 if prev["externalUrl"] else 0, prev["_tierLen"], prev["_dspdate"])
+            cur_score = (0 if item["_isFallback"] else 1, 1 if item["externalUrl"] else 0, item["_tierLen"], item["_dspdate"])
+            if cur_score > prev_score:
+                chosen[dk] = item
+
+    # Drop fallback/generic entries when a specific tier exists for the exact same (live, stop, start, end)
+    by_slot: dict[tuple, list[dict]] = {}
+    for item in chosen.values():
+        slot = (item["_dedupKey"][0], item["_dedupKey"][1], item["startDate"], item["endDate"])
+        by_slot.setdefault(slot, []).append(item)
+
+    results: list[dict] = []
+    for slot_items in by_slot.values():
+        specific = [x for x in slot_items if not x["_isFallback"]]
+        keep = specific if specific else slot_items
+        for item in keep:
+            item.pop("_dedupKey", None)
+            item.pop("_isFallback", None)
+            item.pop("_tierLen", None)
+            item.pop("_dspdate", None)
+            results.append(item)
+
+    results.sort(key=lambda e: (e["endDate"], e["startDate"], e["title"]))
+    print(f"[portal-ticket] {len(results)} deduplicated ticket periods from {len(candidates)} articles")
     return results
 
 
@@ -430,6 +708,7 @@ def main() -> None:
 
     fetchers = [
         ("portal", lambda: fetch_portal(range_start, range_end, chunks)),
+        ("portal-ticket", lambda: fetch_portal_ticket_periods(range_start)),
         ("lantis-release", lambda: fetch_lantis_releases(range_start)),
         ("lantis-event", lambda: fetch_lantis_events(range_start)),
         ("lantis-radio", lambda: fetch_lantis_radio(range_start, radio_end)),
