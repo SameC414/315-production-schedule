@@ -163,9 +163,8 @@ def fetch_portal(range_start: str, range_end: str, chunks: list[tuple[str, str]]
                 raw_cat = "ライブ・イベント"
             cat = normalize_category(raw_cat)
 
-            article_url = (a.get("url") or "").strip()
             event_url = (a.get("event_url") or "").strip()
-            external_url = event_url if event_url and event_url != article_url else ""
+            target_url = event_url or "https://idolmaster-official.jp/schedule"
 
             raw_info = strip_html(a.get("information") or "")
             raw_content = strip_html(a.get("content") or "")
@@ -195,8 +194,8 @@ def fetch_portal(range_start: str, range_end: str, chunks: list[tuple[str, str]]
                     "rawCategory": raw_cat or "スケジュール",
                     "venue": venue,
                     "description": desc,
-                    "url": article_url or event_url or "https://idolmaster-official.jp/schedule",
-                    "externalUrl": external_url,
+                    "url": target_url,
+                    "externalUrl": "",
                     "catalogCode": catalog,
                     "repeat": bool(a.get("repeat")),
                 }

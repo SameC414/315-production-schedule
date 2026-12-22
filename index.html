@@ -514,12 +514,19 @@
         if (host.includes('animate')) return 'アニメイト';
         if (host.includes('willer')) return 'WILLER';
         if (host.includes('joypolis')) return 'ジョイポリス';
-        if (host.includes('idolmaster-official')) return '特設ページ';
+        if (host.includes('tsite.jp')) return 'TSUTAYA';
+        if (host.includes('jrkyushu')) return 'JR九州';
+        if (host.includes('nippan')) return '日販';
+        if (host.includes('mwt.co.jp')) return '名鉄観光';
+        if (host.includes('edith.co.jp')) return 'エディス';
+        if (host.includes('anicloset')) return 'アニクロ';
+        if (host.includes('eeo.today') || host.includes('eeo-store')) return 'eeo';
+        if (host.includes('idolmaster-official')) return 'ポータル';
         if (host.includes('lantis')) return 'Lantis';
         if (host.includes('asobistore')) return 'ASOBI STORE';
-        return fallback || '特設/公式';
+        return fallback || '公式特設';
       } catch (_) {
-        return fallback || '特設/公式';
+        return fallback || '公式特設';
       }
     }
 
@@ -704,9 +711,9 @@
 
       const catalogs = [...new Set(items.map(it => it.catalogCode).filter(Boolean))];
 
-      // Deduplicate links ignoring #hash fragments
+      // Deduplicate links ignoring #hash fragments; prefer anchored URLs & lantis/asobi sources
       const links = [];
-      const seenLinks = new Set();
+      const linkIndexByNorm = new Map();
       const pushLink = (url, label, color) => {
         const clean = safeUrl(url);
         if (!clean) return;
@@ -715,17 +722,45 @@
           const parsed = new URL(clean);
           norm = (parsed.origin + parsed.pathname).replace(/\/+$/, '').toLowerCase();
         } catch (_) {}
-        if (seenLinks.has(norm)) return;
-        seenLinks.add(norm);
+        if (linkIndexByNorm.has(norm)) {
+          const idx = linkIndexByNorm.get(norm);
+          // Replace bare URL with anchored (#hash) URL when matching
+          if (clean.includes('#') && !links[idx].url.includes('#')) {
+            links[idx] = { url: clean, label, color };
+          }
+          return;
+        }
+        linkIndexByNorm.set(norm, links.length);
         links.push({ url: clean, label, color });
       };
-      items.forEach(it => {
-        const srcMeta = dataset.sources[it.source] || { name: it.source, color: '#475569' };
-        pushLink(it.url, `${srcMeta.name} ↗`, srcMeta.color);
+      const orderedItems = [...items].sort((x, y) => {
+        const rank = s => s === 'lantis' ? 0 : s === 'asobi' ? 1 : 2;
+        return rank(x.source) - rank(y.source);
       });
-      items.forEach(it => {
+      orderedItems.forEach(it => {
+        const srcMeta = dataset.sources[it.source] || { name: it.source, color: '#475569' };
+        let lbl = `${srcMeta.name} ↗`;
+        let col = srcMeta.color;
+        if (it.source === 'portal' && it.url) {
+          try {
+            const h = new URL(it.url).hostname.replace(/^www\./, '');
+            if (h.includes('idolmaster-official.jp')) {
+              lbl = 'ポータル ↗';
+              col = '#009b82';
+            } else if (h.includes('lantis.jp')) {
+              lbl = 'Lantis ↗';
+              col = '#d81b60';
+            } else {
+              lbl = `${hostLabel(it.url, '公式特設')} ↗`;
+              col = '#009b82';
+            }
+          } catch (_) {}
+        }
+        pushLink(it.url, lbl, col);
+      });
+      orderedItems.forEach(it => {
         if (it.externalUrl) {
-          const lbl = hostLabel(it.externalUrl, '特設/配信');
+          const lbl = hostLabel(it.externalUrl, '公式特設');
           pushLink(it.externalUrl, `${lbl} ↗`, '#475569');
         }
       });
@@ -1294,7 +1329,10 @@
                       <div class="text-xs font-bold leading-snug break-words">${escapeHtml(it.title)}</div>
                       ${it.venue ? `<div class="text-xs text-[var(--muted-foreground)] break-words">会場：${escapeHtml(it.venue)}</div>` : ''}
                       ${itDesc ? `<p class="text-xs text-[var(--muted-foreground)] leading-relaxed break-words" style="overflow-wrap:anywhere;">${escapeHtml(itDesc)}</p>` : ''}
-                      ${cleanUrl ? `<a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-[var(--link)] hover:underline">元記事を開く ↗</a>` : ''}
+                      ${cleanUrl ? `<div class="flex flex-wrap items-center gap-3">
+                        <a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-bold text-[var(--link)] hover:underline">${it.source === 'portal' ? '公式リンクを開く ↗' : '元記事を開く ↗'}</a>
+                        ${(it.source === 'portal' && cleanUrl.replace(/\/+$/, '') !== 'https://idolmaster-official.jp/schedule') ? `<a href="https://idolmaster-official.jp/schedule" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-[var(--muted-foreground)] hover:underline">ポータル予定一覧 ↗</a>` : ''}
+                      </div>` : ''}
                     </div>`;
                 }).join('')}
                 ${state.mergeOn ? `
