@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T17:09:52+09:00",
+  "fetchedAt": "2026-12-25T00:58:17+09:00",
   "range": {
     "start": "2026-11-01",
     "end": "2027-07-31"
@@ -1014,25 +1014,6 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-9-2026-12-01",
-      "source": "asobi",
-      "startDate": "2026-12-01",
-      "endDate": "2026-12-01",
-      "isMultiDay": false,
-      "timeText": "21:30",
-      "title": "CONNECT WITH STAGE! 新ストーリー公開",
-      "rawTitle": "「315プロダクション エピソード」ストーリー追加！",
-      "category": "ゲーム",
-      "rawCategory": "315コンテンツ",
-      "venue": "ASOBI STORE（315 PASSION CONTENTS）",
-      "description": "2026年12月1日(火)21:30より、「315プロダクション エピソード」の「CONNECT WITH STAGE!」に新しいストーリーを追加いたしました。 「315プロダクション エピソード」掲載内容 ■CONNECT WITH STAGE! ・「Jupiter × TRIGGER F@NTASTIC VISIBLIVE FES \"JubilanT\" 連動ストーリー」 掲載ストーリーに関しまして 「CONNECT WITH STAGE!」では、アイドルたちがステージに…",
-      "url": "https://asobistory.asobistore.jp/info/detail/q3gzjkm638l1o27",
-      "externalUrl": "",
-      "catalogCode": "",
-      "repeat": false,
-      "addedAt": "2026-12-22T23:08:19+09:00"
-    },
-    {
       "id": "portal-23502_20261201-2026-12-01",
       "source": "portal",
       "startDate": "2026-12-01",
@@ -1246,7 +1227,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-8-2026-12-05",
+      "id": "asobi-9-2026-12-05",
       "source": "asobi",
       "startDate": "2026-12-05",
       "endDate": "2026-12-05",
@@ -1284,7 +1265,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-7-2026-12-06",
+      "id": "asobi-8-2026-12-06",
       "source": "asobi",
       "startDate": "2026-12-06",
       "endDate": "2026-12-06",
@@ -1341,7 +1322,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-6-2026-12-09",
+      "id": "asobi-7-2026-12-09",
       "source": "asobi",
       "startDate": "2026-12-09",
       "endDate": "2026-12-09",
@@ -1379,7 +1360,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-5-2026-12-10",
+      "id": "asobi-6-2026-12-10",
       "source": "asobi",
       "startDate": "2026-12-10",
       "endDate": "2026-12-10",
@@ -1436,7 +1417,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-4-2026-12-12",
+      "id": "asobi-5-2026-12-12",
       "source": "asobi",
       "startDate": "2026-12-12",
       "endDate": "2026-12-12",
@@ -1531,7 +1512,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-3-2026-12-13",
+      "id": "asobi-4-2026-12-13",
       "source": "asobi",
       "startDate": "2026-12-13",
       "endDate": "2026-12-13",
@@ -1569,7 +1550,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-2-2026-12-16",
+      "id": "asobi-3-2026-12-16",
       "source": "asobi",
       "startDate": "2026-12-16",
       "endDate": "2026-12-16",
@@ -1725,7 +1706,7 @@
       "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
-      "id": "asobi-1-2026-12-19",
+      "id": "asobi-2-2026-12-19",
       "source": "asobi",
       "startDate": "2026-12-19",
       "endDate": "2026-12-19",
@@ -1763,7 +1744,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-0-2026-12-20",
+      "id": "asobi-1-2026-12-20",
       "source": "asobi",
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
@@ -1915,6 +1896,25 @@
       "catalogCode": "LACM-24794",
       "repeat": false,
       "addedAt": "2026-12-22T23:08:19+09:00"
+    },
+    {
+      "id": "asobi-0-2026-12-24",
+      "source": "asobi",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-24",
+      "isMultiDay": false,
+      "timeText": "21:00",
+      "title": "「アイドルたちの1コマ」行ってきます、いただきます（天ヶ瀬 冬馬・御手洗 翔太・伊集院 北斗）",
+      "rawTitle": "「アイドルたちの1コマ」ストーリー追加！",
+      "category": "ゲーム",
+      "rawCategory": "315コンテンツ",
+      "venue": "ASOBI STORE（315 PASSION CONTENTS）",
+      "description": "2026年12月24日(木) 21:00より、「315プロダクション エピソード」の「アイドルたちの1コマ」に新しいストーリーを追加いたしました。 ■タイトル 行ってきます、いただきます ■登場アイドル ・天ヶ瀬 冬馬 ・御手洗 翔太 ・伊集院 北斗 今回の「アイドルたちの1コマ」は2026年12月24日(木)に放送された アイドルマスター年末特別番組「アイマス年末感謝祭 みんなで振り返りM@S」と連動したストーリーとなっております。 よろしければ配信と合わせてお楽しみくだ…",
+      "url": "https://asobistory.asobistore.jp/info/detail/7xez9p6dv2l3y0q",
+      "externalUrl": "",
+      "catalogCode": "",
+      "repeat": false,
+      "addedAt": "2026-12-25T00:58:17+09:00"
     },
     {
       "id": "portal-23803-2026-12-24",
