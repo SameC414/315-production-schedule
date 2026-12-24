@@ -343,9 +343,6 @@
             <button id="next-month-btn" type="button" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] text-xs font-bold cursor-pointer whitespace-nowrap">翌月 ▶</button>
           </div>
 
-          <!-- Dynamic Quick Jump Pills -->
-          <div id="quick-jump-bar" class="flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap"></div>
-
           <!-- Weekday Labels -->
           <div class="cal-grid text-center text-xs font-bold">
             <div style="color:#dc2626;">日</div>
@@ -1205,49 +1202,6 @@
       }
     }
 
-    function renderQuickJumpPills(model) {
-      const bar = document.getElementById('quick-jump-bar');
-      const monthStart = TODAY_STR.slice(0, 7) + '-01';
-      const rawCounts = new Map();
-      const mergedCounts = new Map();
-      model.rawRecords.forEach(r => rawCounts.set(r.startDate, (rawCounts.get(r.startDate) || 0) + 1));
-      model.autoMergedRecords.forEach(r => mergedCounts.set(r.startDate, (mergedCounts.get(r.startDate) || 0) + 1));
-
-      const notables = [];
-      for (const [dt, rawC] of rawCounts.entries()) {
-        if (dt === TODAY_STR) continue;
-        const mC = mergedCounts.get(dt) || rawC;
-        const saved = rawC - mC;
-        if (saved <= 0 && rawC < 2) continue;
-        notables.push({ dt, rawC, mC, saved, isCurrentOrFuture: dt >= monthStart });
-      }
-      // Prioritize current/upcoming months, highest duplicate savings, then earliest date
-      notables.sort((a, b) =>
-        (b.isCurrentOrFuture - a.isCurrentOrFuture) ||
-        (b.saved - a.saved) ||
-        (b.rawC - a.rawC) ||
-        (a.dt < b.dt ? -1 : 1)
-      );
-
-      const picks = notables.slice(0, 5).sort((a, b) => (a.dt < b.dt ? -1 : 1));
-      const pills = [
-        { dt: TODAY_STR, label: `今日 ${formatShortDate(TODAY_STR)}`, isPrimary: true },
-        ...picks.map(p => ({
-          dt: p.dt,
-          label: p.saved > 0 ? `${formatShortDate(p.dt)} (${p.rawC}→${p.mC})` : `${formatShortDate(p.dt)} (${p.rawC}件)`,
-          isPrimary: false
-        }))
-      ];
-
-      bar.innerHTML = pills.map(p => `
-        <button
-          type="button"
-          onclick="selectDate('${p.dt}')"
-          class="px-2 py-1 rounded-lg text-xs font-semibold border cursor-pointer whitespace-nowrap ${p.isPrimary ? 'border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)]' : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]'}"
-        >${escapeHtml(p.label)}</button>
-      `).join('');
-    }
-
     function urgencyColor(daysLeft) {
       if (daysLeft <= 0) return '#dc2626';
       if (daysLeft <= 3) return '#c2410c';
@@ -1729,7 +1683,6 @@
       renderHeaderAndSettings(model);
       renderFilterPills();
       renderAlertBanner(model);
-      renderQuickJumpPills(model);
       renderCalendar(model);
       renderAgenda(model);
     }
