@@ -698,10 +698,53 @@ def fetch_asobistory(range_start: str) -> list[dict]:
     return results
 
 
+def _stable_event_keys(ev: dict) -> list[tuple]:
+    keys: list[tuple] = []
+    ev_id = ev.get("id") or ""
+    if ev_id:
+        keys.append(("id", ev_id))
+    src = ev.get("source") or ""
+    s_dt = ev.get("startDate") or ""
+    e_dt = ev.get("endDate") or s_dt
+    url = ev.get("url") or ""
+    if src == "asobi" and url:
+        keys.append(("asobi-url", s_dt, url))
+    sub_kind = ev.get("subKind") or ""
+    if sub_kind:
+        keys.append(("tkt", sub_kind, s_dt, e_dt, _canon_key_part(ev.get("title") or "")))
+    cat_code = ev.get("catalogCode") or ""
+    if src == "lantis" and cat_code:
+        keys.append(("lantis-cat", ev.get("category") or "", s_dt, cat_code))
+    keys.append(("canon", src, s_dt, e_dt, _canon_key_part(ev.get("title") or "")))
+    return keys
+
+
+def load_existing_added_at(path: pathlib.Path) -> dict[tuple, str]:
+    mapping: dict[tuple, str] = {}
+    if not path.exists():
+        return mapping
+    try:
+        old_data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return mapping
+    for ev in old_data.get("events") or []:
+        ts = (ev.get("addedAt") or "").strip()
+        if not ts:
+            continue
+        for k in _stable_event_keys(ev):
+            prev = mapping.get(k)
+            if prev is None or ts < prev:
+                mapping[k] = ts
+    return mapping
+
+
 def main() -> None:
     now_jst = datetime.datetime.now(JST)
+    now_iso = now_jst.isoformat(timespec="seconds")
     range_start, range_end, chunks, radio_end = build_rolling_window(now_jst)
     print(f"Rolling JST window: {range_start} .. {range_end} (radio through {radio_end})")
+
+    existing_added = load_existing_added_at(OUT_PATH)
 
     events: list[dict] = []
     errors: list[dict] = []
@@ -725,6 +768,20 @@ def main() -> None:
     if not events:
         raise RuntimeError(f"No events fetched from any source: {errors}")
 
+    new_count = 0
+    for ev in events:
+        found = ""
+        for k in _stable_event_keys(ev):
+            ts = existing_added.get(k)
+            if ts:
+                found = ts
+                break
+        if found:
+            ev["addedAt"] = found
+        else:
+            ev["addedAt"] = now_iso
+            new_count += 1
+
     events.sort(key=lambda e: (e["startDate"], e["isMultiDay"], e["source"], e["title"]))
 
     max_end = max(e["endDate"] for e in events)
@@ -734,8 +791,10 @@ def main() -> None:
     for e in events:
         source_counts[e["source"]] = source_counts.get(e["source"], 0) + 1
 
+    print(f"[addedAt] preserved {len(events) - new_count}, newly stamped {new_count} at {now_iso}")
+
     payload = {
-        "fetchedAt": now_jst.isoformat(timespec="seconds"),
+        "fetchedAt": now_iso,
         "range": {"start": range_start, "end": effective_end},
         "sourceCounts": source_counts,
         "errors": errors,

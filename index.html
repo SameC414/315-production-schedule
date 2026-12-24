@@ -407,6 +407,42 @@
 
     </div>
 
+    <!-- Recently Added Events Section -->
+    <section
+      id="recent-additions-section"
+      aria-label="直近で追加されたイベント"
+      class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm space-y-3"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 text-white" style="background-color:#0d9f7e;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs sm:text-sm font-bold leading-tight truncate">直近で追加されたイベント</h2>
+              <span id="recent-count-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap flex-shrink-0">0件</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">自動取得で新しく追加された予定を追加日時順に表示します</p>
+          </div>
+        </div>
+        <button
+          id="recent-toggle-btn"
+          type="button"
+          aria-expanded="true"
+          aria-controls="recent-additions-body"
+          class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap flex-shrink-0"
+        >閉じる ▴</button>
+      </div>
+      <div id="recent-additions-body" class="space-y-2.5">
+        <div id="recent-additions-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        <div id="recent-additions-footer" class="flex justify-center"></div>
+      </div>
+    </section>
+
     <!-- Subtle Footer -->
     <footer class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] px-4 py-3 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
       <span>非公式ファンメイドツール｜情報は各公式サイトの記載を優先してください。</span>
@@ -518,10 +554,66 @@
       return `${m}/${d}`;
     }
 
+    function formatDateWithYear(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return y !== INIT_YEAR ? `${y}/${m}/${d}` : `${m}/${d}`;
+    }
+
     function diffDays(isoA, isoB) {
       const [ay, am, ad] = isoA.split('-').map(Number);
       const [by, bm, bd] = isoB.split('-').map(Number);
       return Math.round((Date.UTC(ay, am - 1, ad) - Date.UTC(by, bm - 1, bd)) / 86400000);
+    }
+
+    function formatAddedAtMeta(iso) {
+      if (!iso) return null;
+      const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso);
+      let dateIso = '';
+      let y = 0, mo = 0, d = 0, hh = '', mm = '';
+      if (m && iso.endsWith('+09:00')) {
+        y = Number(m[1]);
+        mo = Number(m[2]);
+        d = Number(m[3]);
+        hh = m[4];
+        mm = m[5];
+        dateIso = `${m[1]}-${m[2]}-${m[3]}`;
+      } else {
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return null;
+        try {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Tokyo',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).formatToParts(dt);
+          const get = t => (parts.find(p => p.type === t) || {}).value || '';
+          y = Number(get('year'));
+          mo = Number(get('month'));
+          d = Number(get('day'));
+          hh = get('hour') === '24' ? '00' : get('hour');
+          mm = get('minute');
+          dateIso = `${get('year')}-${get('month')}-${get('day')}`;
+        } catch (_) {
+          return null;
+        }
+      }
+      const datePart = y !== INIT_YEAR ? `${y}/${mo}/${d}` : `${mo}/${d}`;
+      const daysAgo = diffDays(TODAY_STR, dateIso);
+      let relLabel = '';
+      if (daysAgo === 0) relLabel = '今日追加';
+      else if (daysAgo === 1) relLabel = '昨日追加';
+      else if (daysAgo >= 2 && daysAgo <= 7) relLabel = `${daysAgo}日前`;
+      return {
+        dateIso,
+        label: `${datePart} ${hh}:${mm} 追加`,
+        relLabel,
+        daysAgo,
+        isFresh: daysAgo >= 0 && daysAgo <= 3
+      };
     }
 
     function subKindMeta(subKind) {
@@ -593,6 +685,8 @@
       settingsOpen: false,
       alertOpen: true,
       ongoingOpen: true,
+      recentOpen: true,
+      recentLimit: 10,
       expandedAccordions: {},
       favorites: new Set(loadJson(STORAGE_KEYS.favorites, [])),
       splitGroups: new Set(loadJson(STORAGE_KEYS.splitGroups, [])),
@@ -815,6 +909,7 @@
       });
 
       const sourceIds = [...new Set(items.map(it => it.source))];
+      const addedAt = items.map(it => it.addedAt || '').filter(Boolean).sort()[0] || '';
       return {
         clusterKey,
         id: items.length === 1 ? items[0].id : clusterKey,
@@ -823,6 +918,7 @@
         isMultiDay: items[0].isMultiDay,
         subKind: items[0].subKind || '',
         endTime: items[0].endTime || '',
+        addedAt,
         title: repTitle,
         timeText: bestTime,
         venue,
@@ -1678,6 +1774,103 @@
       return '';
     }
 
+    function isRoutinePlaceholder(rec) {
+      return rec.items.every(it =>
+        String(it.id || '').startsWith('lantis-radio-') ||
+        (it.source === 'portal' && (
+          it.title === '315プロNight!' ||
+          it.title === 'THE IDOLM@STER MUSIC ON THE RADIO' ||
+          it.title === 'アイドルたちの1コマ 更新'
+        ))
+      );
+    }
+
+    function renderRecentAdditions(model) {
+      const badgeEl = document.getElementById('recent-count-badge');
+      const toggleBtn = document.getElementById('recent-toggle-btn');
+      const bodyEl = document.getElementById('recent-additions-body');
+      const listEl = document.getElementById('recent-additions-list');
+      const footerEl = document.getElementById('recent-additions-footer');
+
+      toggleBtn.setAttribute('aria-expanded', String(state.recentOpen));
+      toggleBtn.textContent = state.recentOpen ? '閉じる ▴' : '開く ▾';
+      bodyEl.classList.toggle('hidden', !state.recentOpen);
+
+      if (!state.isLoaded && !dataset.events.length) {
+        badgeEl.textContent = '読込中';
+        listEl.innerHTML = `<div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">最新データを読み込み中…</div>`;
+        footerEl.innerHTML = '';
+        return;
+      }
+
+      const pool = [...model.activeRecords, ...model.ongoing].filter(r => r.addedAt && !isRoutinePlaceholder(r));
+      const upcoming = pool.filter(r => (r.endDate || r.startDate) >= TODAY_STR);
+      const sourceList = upcoming.length ? upcoming : pool;
+
+      sourceList.sort((a, b) => {
+        if (a.addedAt !== b.addedAt) return a.addedAt > b.addedAt ? -1 : 1;
+        if (a.startDate !== b.startDate) return a.startDate < b.startDate ? -1 : 1;
+        return a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
+      });
+
+      const total = sourceList.length;
+      const shownItems = sourceList.slice(0, state.recentLimit);
+      badgeEl.textContent = total > shownItems.length ? `${shownItems.length}/${total}件` : `${shownItems.length}件`;
+
+      if (!shownItems.length) {
+        listEl.innerHTML = `<div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">表示できる新規追加イベントはありません。</div>`;
+        footerEl.innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = shownItems.map(rec => {
+        const meta = formatAddedAtMeta(rec.addedAt);
+        const sk = subKindMeta(rec.subKind);
+        const srcMeta = dataset.sources[rec.sourceIds[0]] || { name: rec.sourceIds[0], color: '#475569' };
+        const dateLabel = rec.isMultiDay
+          ? `${formatDateWithYear(rec.startDate)}〜${formatDateWithYear(rec.endDate)}`
+          : formatDateWithYear(rec.startDate);
+        const jumpDt = (rec.isMultiDay && rec.startDate < TODAY_STR && rec.endDate >= TODAY_STR) ? TODAY_STR : rec.startDate;
+        const gcalUrl = buildGoogleCalendarUrl(rec);
+        const addedBadgeStyle = meta && meta.isFresh
+          ? 'background:color-mix(in srgb,#0d9f7e 14%,transparent);color:#0f766e;'
+          : 'background:var(--secondary);color:var(--secondary-foreground);';
+        const relBadge = meta && meta.relLabel
+          ? (meta.daysAgo <= 1
+            ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background-color:#0d9f7e;">${escapeHtml(meta.relLabel)}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-xs font-bold whitespace-nowrap" style="background:color-mix(in srgb,#0d9f7e 16%,transparent);color:#0f766e;">${escapeHtml(meta.relLabel)}</span>`)
+          : '';
+        return `
+          <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--border)] space-y-2 min-w-0" ${meta && meta.isFresh ? 'style="border-left:3px solid #0d9f7e;"' : ''}>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              ${meta ? `<span class="px-2 py-0.5 rounded-full font-bold whitespace-nowrap" style="${addedBadgeStyle}">${escapeHtml(meta.label)}</span>` : ''}
+              ${relBadge}
+              <span class="px-1.5 py-0.5 rounded font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] whitespace-nowrap">${escapeHtml(dateLabel)}</span>
+              ${sk
+                ? `<span class="px-2 py-0.5 rounded-full font-bold text-white whitespace-nowrap" style="background-color:${sk.color};">${escapeHtml(sk.label)}</span>`
+                : `<span class="px-2 py-0.5 rounded-full font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">${escapeHtml(rec.category)}</span>`}
+              <span class="px-2 py-0.5 rounded-full font-bold text-white whitespace-nowrap" style="background-color:${srcMeta.color};">${escapeHtml(srcMeta.name)}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold leading-snug break-words">${escapeHtml(rec.title)}</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${rec.links.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold text-white hover:opacity-90 whitespace-nowrap" style="background-color:${l.color};">${escapeHtml(l.label)}</a>`).join('')}
+              <a href="${escapeHtml(gcalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] whitespace-nowrap">Googleカレンダー ↗</a>
+              <button type="button" onclick="jumpToCalendarDate('${jumpDt}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">カレンダーで見る</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const maxCap = Math.min(30, total);
+      const btns = [];
+      if (state.recentLimit < maxCap) {
+        btns.push(`<button type="button" onclick="showMoreRecent()" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">さらに表示（残り${maxCap - state.recentLimit}件）</button>`);
+      }
+      if (state.recentLimit > 10) {
+        btns.push(`<button type="button" onclick="resetRecentLimit()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:bg-[var(--secondary)] cursor-pointer whitespace-nowrap">10件に戻す</button>`);
+      }
+      footerEl.innerHTML = btns.length ? `<div class="flex flex-wrap items-center justify-center gap-2">${btns.join('')}</div>` : '';
+    }
+
     function renderAll() {
       const model = computeScheduleModel();
       renderHeaderAndSettings(model);
@@ -1685,11 +1878,30 @@
       renderAlertBanner(model);
       renderCalendar(model);
       renderAgenda(model);
+      renderRecentAdditions(model);
     }
 
     // =========================================================================
     // 7. ACTIONS
     // =========================================================================
+    function jumpToCalendarDate(dtStr) {
+      selectDate(dtStr);
+      const target = document.getElementById('month-heading');
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function showMoreRecent() {
+      state.recentLimit = Math.min(30, state.recentLimit + 10);
+      renderRecentAdditions(cachedClusters);
+    }
+
+    function resetRecentLimit() {
+      state.recentLimit = 10;
+      renderRecentAdditions(cachedClusters);
+    }
+
     function selectDate(dtStr) {
       state.selectedDate = dtStr;
       const [y, m] = dtStr.split('-').map(Number);
@@ -1775,6 +1987,11 @@
     document.getElementById('alert-toggle-btn').addEventListener('click', () => {
       state.alertOpen = !state.alertOpen;
       renderAlertBanner(cachedClusters);
+    });
+
+    document.getElementById('recent-toggle-btn').addEventListener('click', () => {
+      state.recentOpen = !state.recentOpen;
+      renderRecentAdditions(cachedClusters);
     });
 
     document.getElementById('mobile-filter-toggle').addEventListener('click', () => {

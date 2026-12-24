@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T17:00:37+09:00",
+  "fetchedAt": "2026-12-24T17:09:52+09:00",
   "range": {
     "start": "2026-11-01",
     "end": "2027-07-31"
@@ -50,7 +50,8 @@
       "url": "https://tokyo-joypolis.com/event/sidem_jp2026/index.html",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23528-2026-10-22",
@@ -68,7 +69,8 @@
       "url": "https://ip.s-re.jp/lp/315fitness-project",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23708-2026-10-23",
@@ -86,7 +88,8 @@
       "url": "https://x.com/Animo_official_",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23740-2026-10-28",
@@ -104,7 +107,8 @@
       "url": "https://caltla.com/pages/the-idolmaster-sidem2",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23710-2026-10-28",
@@ -122,7 +126,8 @@
       "url": "https://edith.co.jp/lp/agatsuma-sidem/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23372-2026-10-30",
@@ -140,7 +145,8 @@
       "url": "https://atfes.com/contents/cho-retroseparty",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261101-2026-11-01",
@@ -158,7 +164,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261104-2026-11-04",
@@ -176,7 +183,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-23964-2026-11-05-2026-11-26-16",
@@ -196,7 +204,8 @@
       "url": "https://idolmaster-official.jp/news/01_20266",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/80a8a372-e672-4f71-87c1-c80e48135632",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-radio-2026-11-06",
@@ -214,7 +223,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23695_20261106-2026-11-06",
@@ -232,7 +242,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261107-2026-11-07",
@@ -250,7 +261,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261108-2026-11-08",
@@ -268,7 +280,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23863-2026-11-10",
@@ -286,7 +299,8 @@
       "url": "https://www.youtube.com/live/Rc9YCOqcp98",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261111-2026-11-11",
@@ -304,7 +318,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24188-2026-11-12-2026-11-29-9",
@@ -324,7 +339,8 @@
       "url": "https://idolmaster-official.jp/news/01_20433",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/26d37697-fe13-4442-a773-9d326b96444b",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-radio-2026-11-13",
@@ -342,7 +358,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23695_20261113-2026-11-13",
@@ -360,7 +377,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23961-2026-11-13",
@@ -378,7 +396,8 @@
       "url": "https://anicloset.com/lp_pop_up_sidem_kk_vol2",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261114-2026-11-14",
@@ -396,7 +415,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261115-2026-11-15",
@@ -414,7 +434,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261118-2026-11-18",
@@ -432,7 +453,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23940-2026-11-18",
@@ -450,7 +472,8 @@
       "url": "https://youtube.com/live/AU5F0TfoB7A",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23741-2026-11-18",
@@ -468,7 +491,8 @@
       "url": "https://caltla.com/pages/the-idolmaster-sidem2",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2026-11-20",
@@ -486,7 +510,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23695_20261120-2026-11-20",
@@ -504,7 +529,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261120-2026-11-20",
@@ -522,7 +548,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261121-2026-11-21",
@@ -540,7 +567,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261121-2026-11-21",
@@ -558,7 +586,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24154-2026-11-21-2026-12-06-14",
@@ -578,7 +607,8 @@
       "url": "https://idolmaster-official.jp/news/01_20406",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/3c6ccf24-ae0a-4ab3-a61d-3cb4a01937",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "portal-tkt-24154-2026-11-21-2026-12-19-13",
@@ -598,7 +628,8 @@
       "url": "https://idolmaster-official.jp/news/01_20406",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/c6c3c94b-a11f-498e-ab1e-476739b295",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "portal-9638_20261122-2026-11-22",
@@ -616,7 +647,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261122-2026-11-22",
@@ -634,7 +666,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261123-2026-11-23",
@@ -652,7 +685,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23996-2026-11-24",
@@ -670,7 +704,8 @@
       "url": "https://www.youtube.com/live/BUCqIC2oaEA",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261124-2026-11-24",
@@ -688,7 +723,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACM-24793-2026-11-25",
@@ -706,7 +742,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24793.html",
       "externalUrl": "",
       "catalogCode": "LACM-24793",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261125-2026-11-25",
@@ -724,7 +761,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23694-2026-11-25",
@@ -742,7 +780,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24793.html",
       "externalUrl": "",
       "catalogCode": "LACM-24793",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23944-2026-11-25",
@@ -760,7 +799,8 @@
       "url": "https://idolmaster-official.jp/news/01_20251",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261125-2026-11-25",
@@ -778,7 +818,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24446-2026-11-25-2027-01-25-1",
@@ -798,7 +839,8 @@
       "url": "https://idolmaster-official.jp/news/01_20636",
       "externalUrl": "https://asobistage.asobistore.jp/event/sidem_fbfes_wsi_nagano/ticket",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "portal-23502_20261126-2026-11-26",
@@ -816,7 +858,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2026-11-27",
@@ -834,7 +877,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23695_20261127-2026-11-27",
@@ -852,7 +896,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261127-2026-11-27",
@@ -870,7 +915,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261128-2026-11-28",
@@ -888,7 +934,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261128-2026-11-28",
@@ -906,7 +953,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261129-2026-11-29",
@@ -924,7 +972,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261129-2026-11-29",
@@ -942,7 +991,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261130-2026-11-30",
@@ -960,7 +1010,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-9-2026-12-01",
@@ -978,7 +1029,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/q3gzjkm638l1o27",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261201-2026-12-01",
@@ -996,7 +1048,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24155-2026-12-01",
@@ -1014,7 +1067,8 @@
       "url": "https://idolmaster-official.jp/lp/sidemfes2026",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24252-2026-12-01-2026-12-30-7",
@@ -1034,7 +1088,8 @@
       "url": "https://idolmaster-official.jp/news/01_20477",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "portal-tkt-24252-2026-12-01-2026-12-30-6",
@@ -1054,7 +1109,8 @@
       "url": "https://idolmaster-official.jp/news/01_20477",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-rel-LACA-25317-2026-12-02",
@@ -1072,7 +1128,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25317.html",
       "externalUrl": "",
       "catalogCode": "LACA-25317",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261202-2026-12-02",
@@ -1090,7 +1147,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23693-2026-12-02",
@@ -1108,7 +1166,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25317.html",
       "externalUrl": "",
       "catalogCode": "LACA-25317",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261202-2026-12-02",
@@ -1126,7 +1185,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23502_20261203-2026-12-03",
@@ -1144,7 +1204,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wgf/movie/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2026-12-04",
@@ -1162,7 +1223,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24231_20261204-2026-12-04",
@@ -1180,7 +1242,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-8-2026-12-05",
@@ -1198,7 +1261,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/o2v0mpx2w6kw1eq",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261205-2026-12-05",
@@ -1216,7 +1280,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-7-2026-12-06",
@@ -1234,7 +1299,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/x0erqp23yvl13w7",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261206-2026-12-06",
@@ -1252,7 +1318,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24123-2026-12-08",
@@ -1270,7 +1337,8 @@
       "url": "https://www.youtube.com/live/qlH97NLVnBc",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-6-2026-12-09",
@@ -1288,7 +1356,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/v7qydl8j9mp0ne2",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261209-2026-12-09",
@@ -1306,7 +1375,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-5-2026-12-10",
@@ -1324,7 +1394,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/90ynxl4qj5kdm43",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2026-12-11",
@@ -1342,7 +1413,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24231_20261211-2026-12-11",
@@ -1360,7 +1432,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-4-2026-12-12",
@@ -1378,7 +1451,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/nvxygpg8e2l9671",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-ev-0-2026-12-12",
@@ -1396,7 +1470,8 @@
       "url": "https://www.lantis.jp/sidem/event/#20260912",
       "externalUrl": "",
       "catalogCode": "LACA-25317",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261212-2026-12-12",
@@ -1414,7 +1489,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23696-2026-12-12",
@@ -1432,7 +1508,8 @@
       "url": "https://www.lantis.jp/sidem/event/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23736-2026-12-12",
@@ -1450,7 +1527,8 @@
       "url": "https://travel.willer.co.jp/entertainment/sidem/christmas-cruise-2026/?mid=357&aid=539&utm_source=twitter&utm_medium=social",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-3-2026-12-13",
@@ -1468,7 +1546,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/956r3lj8znkjmqw",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261213-2026-12-13",
@@ -1486,7 +1565,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-2-2026-12-16",
@@ -1504,7 +1584,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/rn6e7knzyzk1vy9",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261216-2026-12-16",
@@ -1522,7 +1603,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24276-2026-12-17",
@@ -1540,7 +1622,8 @@
       "url": "https://www.youtube.com/live/PraM3-KIKNQ",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24432-2026-12-17-2027-01-24-5",
@@ -1560,7 +1643,8 @@
       "url": "https://idolmaster-official.jp/news/01_20624",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/05f8d90d-c3d8-482b-8b65-bda5df81bb18",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-radio-2026-12-18",
@@ -1578,7 +1662,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24231_20261218-2026-12-18",
@@ -1596,7 +1681,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24314-2026-12-18",
@@ -1614,7 +1700,8 @@
       "url": "https://www.mwt.co.jp/kokunai/chubu/special/nagamasu2026/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24381-2026-12-18-2027-01-24-4",
@@ -1634,7 +1721,8 @@
       "url": "https://idolmaster-official.jp/news/01_20582",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/cf809c65-fea7-404f-a9c6-d7fad2bc9f66",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "asobi-1-2026-12-19",
@@ -1652,7 +1740,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/zwo1yp5mdqkqmng",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261219-2026-12-19",
@@ -1670,7 +1759,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "asobi-0-2026-12-20",
@@ -1688,7 +1778,8 @@
       "url": "https://asobistory.asobistore.jp/info/detail/7549gpv2xqlv0nw",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261220-2026-12-20",
@@ -1706,7 +1797,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23737-2026-12-20",
@@ -1724,7 +1816,8 @@
       "url": "https://travel.willer.co.jp/entertainment/sidem/christmas-cruise-2026/?mid=357&aid=539&utm_source=twitter&utm_medium=social",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24264-2026-12-22",
@@ -1742,7 +1835,8 @@
       "url": "https://www.youtube.com/live/n4g0uexbz9o",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24446-2026-12-22-2026-12-26-0",
@@ -1762,7 +1856,8 @@
       "url": "https://idolmaster-official.jp/news/01_20636",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/b05b1189-3a0d-4f5c-9f31-177ffc2c3e3a",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-rel-LACM-24794-2026-12-23",
@@ -1780,7 +1875,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24794.html",
       "externalUrl": "",
       "catalogCode": "LACM-24794",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261223-2026-12-23",
@@ -1798,7 +1894,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23960-2026-12-23",
@@ -1816,7 +1913,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24794.html",
       "externalUrl": "",
       "catalogCode": "LACM-24794",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23803-2026-12-24",
@@ -1834,7 +1932,8 @@
       "url": "https://idolmaster-official.jp/news/01_20112",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24486-2026-12-24-2027-01-16-3",
@@ -1854,7 +1953,8 @@
       "url": "https://idolmaster-official.jp/news/01_20672",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/28ea7585-d2a9-47fd-92be-8ccce514e772",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-radio-2026-12-25",
@@ -1872,7 +1972,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24231_20261225-2026-12-25",
@@ -1890,7 +1991,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23738-2026-12-25",
@@ -1908,7 +2010,8 @@
       "url": "https://travel.willer.co.jp/entertainment/sidem/christmas-cruise-2026/?mid=357&aid=539&utm_source=twitter&utm_medium=social",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24128_20261226-2026-12-26",
@@ -1926,7 +2029,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261226-2026-12-26",
@@ -1944,7 +2048,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24128_20261227-2026-12-27",
@@ -1962,7 +2067,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20261227-2026-12-27",
@@ -1980,7 +2086,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-19431_20261230-2026-12-30",
@@ -1998,7 +2105,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-01-01",
@@ -2016,7 +2124,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270102-2027-01-02",
@@ -2034,7 +2143,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270103-2027-01-03",
@@ -2052,7 +2162,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24453-2027-01-05",
@@ -2070,7 +2181,8 @@
       "url": "https://www.youtube.com/live/cX4yD-5BL8c",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24458-2027-01-05",
@@ -2088,7 +2200,8 @@
       "url": "https://shibuyatsutaya.tsite.jp/article/3038.html",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270106-2027-01-06",
@@ -2106,7 +2219,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-01-08",
@@ -2124,7 +2238,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24232_20270108-2027-01-08",
@@ -2142,7 +2257,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270109-2027-01-09",
@@ -2160,7 +2276,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270110-2027-01-10",
@@ -2178,7 +2295,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270113-2027-01-13",
@@ -2196,7 +2314,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24442-2027-01-14",
@@ -2214,7 +2333,8 @@
       "url": "https://www.petitwedding.com/LP/collaboration-vol2/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24477-2027-01-14",
@@ -2232,7 +2352,8 @@
       "url": "https://www.nippan.co.jp/news/idolmaster_sidem_20261217/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-01-15",
@@ -2250,7 +2371,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24232_20270115-2027-01-15",
@@ -2268,7 +2390,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24389-2027-01-15",
@@ -2286,7 +2409,8 @@
       "url": "https://idolmaster-official.jp/news/01_20585",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270116-2027-01-16",
@@ -2304,7 +2428,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270117-2027-01-17",
@@ -2322,7 +2447,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270120-2027-01-20",
@@ -2340,7 +2466,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24500-2027-01-20",
@@ -2358,7 +2485,8 @@
       "url": "https://x.com/tukurifigure",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-23T18:58:38+09:00"
     },
     {
       "id": "portal-24494-2027-01-21",
@@ -2376,7 +2504,8 @@
       "url": "https://www.pub-hub.com/index.php/sideM3",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-24T17:00:37+09:00"
     },
     {
       "id": "lantis-radio-2027-01-22",
@@ -2394,7 +2523,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24232_20270122-2027-01-22",
@@ -2412,7 +2542,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24495-2027-01-22",
@@ -2430,7 +2561,8 @@
       "url": "https://eeo.today/store/101/specialfeature/sidem-kuppy",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24127_20270123-2027-01-23",
@@ -2448,7 +2580,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270123-2027-01-23",
@@ -2466,7 +2599,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24127_20270124-2027-01-24",
@@ -2484,7 +2618,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_fbfes_wsi/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270124-2027-01-24",
@@ -2502,7 +2637,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACM-24795-2027-01-27",
@@ -2520,7 +2656,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24795.html",
       "externalUrl": "",
       "catalogCode": "LACM-24795",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270127-2027-01-27",
@@ -2538,7 +2675,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24347-2027-01-27",
@@ -2556,7 +2694,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24795.html",
       "externalUrl": "",
       "catalogCode": "LACM-24795",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-01-29",
@@ -2574,7 +2713,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24232_20270129-2027-01-29",
@@ -2592,7 +2732,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270130-2027-01-30",
@@ -2610,7 +2751,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270131-2027-01-31",
@@ -2628,7 +2770,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24474-2027-02-01",
@@ -2646,7 +2789,8 @@
       "url": "https://www.jrkyushu.co.jp/webmember/campaign/2702_idolmaster_sidem/?utm_source=imas-portal&utm_medium=news&utm_campaign=sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270203-2027-02-03",
@@ -2664,7 +2808,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-02-05",
@@ -2682,7 +2827,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24348_20270205-2027-02-05",
@@ -2700,7 +2846,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270206-2027-02-06",
@@ -2718,7 +2865,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270207-2027-02-07",
@@ -2736,7 +2884,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270210-2027-02-10",
@@ -2754,7 +2903,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-02-12",
@@ -2772,7 +2922,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24348_20270212-2027-02-12",
@@ -2790,7 +2941,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270213-2027-02-13",
@@ -2808,7 +2960,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270214-2027-02-14",
@@ -2826,7 +2979,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270217-2027-02-17",
@@ -2844,7 +2998,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-02-19",
@@ -2862,7 +3017,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24348_20270219-2027-02-19",
@@ -2880,7 +3036,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270220-2027-02-20",
@@ -2898,7 +3055,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270221-2027-02-21",
@@ -2916,7 +3074,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACM-24856-2027-02-24",
@@ -2934,7 +3093,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24856.html",
       "externalUrl": "",
       "catalogCode": "LACM-24856",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACM-24796-2027-02-24",
@@ -2952,7 +3112,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24796.html",
       "externalUrl": "",
       "catalogCode": "LACM-24796",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACA-35333-2027-02-24",
@@ -2970,7 +3131,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-35333.html",
       "externalUrl": "",
       "catalogCode": "LACA-35333",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACA-25333-2027-02-24",
@@ -2988,7 +3150,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25333.html",
       "externalUrl": "",
       "catalogCode": "LACA-25333",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24352-2027-02-24",
@@ -3006,7 +3169,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACM-24856.html",
       "externalUrl": "",
       "catalogCode": "LACM-24856",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270224-2027-02-24",
@@ -3024,7 +3188,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24349-2027-02-24",
@@ -3042,7 +3207,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25333.html",
       "externalUrl": "",
       "catalogCode": "LACA-25333",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-tkt-24252-2027-02-24-2027-03-22-8",
@@ -3062,7 +3228,8 @@
       "url": "https://idolmaster-official.jp/news/01_20477",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "portal-24459-2027-02-25",
@@ -3080,7 +3247,8 @@
       "url": "https://shibuyatsutaya.tsite.jp/article/3038.html",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-02-26",
@@ -3098,7 +3266,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24348_20270226-2027-02-26",
@@ -3116,7 +3285,8 @@
       "url": "https://ch.nicovideo.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270227-2027-02-27",
@@ -3134,7 +3304,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24313-2027-02-27",
@@ -3152,7 +3323,8 @@
       "url": "https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=116778",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270228-2027-02-28",
@@ -3170,7 +3342,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACA-35335-2027-03-03",
@@ -3188,7 +3361,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-35335.html",
       "externalUrl": "",
       "catalogCode": "LACA-35335",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACA-25335-2027-03-03",
@@ -3206,7 +3380,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25335.html",
       "externalUrl": "",
       "catalogCode": "LACA-25335",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270303-2027-03-03",
@@ -3224,7 +3399,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24350-2027-03-03",
@@ -3242,7 +3418,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25335.html",
       "externalUrl": "",
       "catalogCode": "LACA-25335",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-03-05",
@@ -3260,7 +3437,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270306-2027-03-06",
@@ -3278,7 +3456,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270307-2027-03-07",
@@ -3296,7 +3475,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACA-35337-2027-03-10",
@@ -3314,7 +3494,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-35337.html",
       "externalUrl": "",
       "catalogCode": "LACA-35337",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LACA-25337-2027-03-10",
@@ -3332,7 +3513,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25337.html",
       "externalUrl": "",
       "catalogCode": "LACA-25337",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270310-2027-03-10",
@@ -3350,7 +3532,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24351-2027-03-10",
@@ -3368,7 +3551,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LACA-25337.html",
       "externalUrl": "",
       "catalogCode": "LACA-25337",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-03-12",
@@ -3386,7 +3570,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23496_20270313-2027-03-13",
@@ -3404,7 +3589,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_pm2027/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270313-2027-03-13",
@@ -3422,7 +3608,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23496_20270314-2027-03-14",
@@ -3440,7 +3627,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_pm2027/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270314-2027-03-14",
@@ -3458,7 +3646,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270317-2027-03-17",
@@ -3476,7 +3665,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-03-19",
@@ -3494,7 +3684,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270320-2027-03-20",
@@ -3512,7 +3703,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270321-2027-03-21",
@@ -3530,7 +3722,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270324-2027-03-24",
@@ -3548,7 +3741,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-03-26",
@@ -3566,7 +3760,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270327-2027-03-27",
@@ -3584,7 +3779,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270328-2027-03-28",
@@ -3602,7 +3798,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24428_20270331-2027-03-31",
@@ -3620,7 +3817,8 @@
       "url": "https://ch.nicovideo.jp/imas-music",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-04-02",
@@ -3638,7 +3836,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270403-2027-04-03",
@@ -3656,7 +3855,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270404-2027-04-04",
@@ -3674,7 +3874,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-04-09",
@@ -3692,7 +3893,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270410-2027-04-10",
@@ -3710,7 +3912,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270411-2027-04-11",
@@ -3728,7 +3931,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-04-16",
@@ -3746,7 +3950,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270417-2027-04-17",
@@ -3764,7 +3969,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270418-2027-04-18",
@@ -3782,7 +3988,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-04-23",
@@ -3800,7 +4007,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270424-2027-04-24",
@@ -3818,7 +4026,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270425-2027-04-25",
@@ -3836,7 +4045,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-radio-2027-04-30",
@@ -3854,7 +4064,8 @@
       "url": "https://www.lantis.jp/sidem/radio/",
       "externalUrl": "https://ch.nicovideo.jp/sidem",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270501-2027-05-01",
@@ -3872,7 +4083,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270502-2027-05-02",
@@ -3890,7 +4102,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24261_20270508-2027-05-08",
@@ -3908,7 +4121,8 @@
       "url": "https://sidem-idolish7-fvfes-jt.bn-ent.net/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270508-2027-05-08",
@@ -3926,7 +4140,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-24261_20270509-2027-05-09",
@@ -3944,7 +4159,8 @@
       "url": "https://sidem-idolish7-fvfes-jt.bn-ent.net/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270509-2027-05-09",
@@ -3962,7 +4178,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270515-2027-05-15",
@@ -3980,7 +4197,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270516-2027-05-16",
@@ -3998,7 +4216,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270522-2027-05-22",
@@ -4016,7 +4235,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270523-2027-05-23",
@@ -4034,7 +4254,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270529-2027-05-29",
@@ -4052,7 +4273,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270530-2027-05-30",
@@ -4070,7 +4292,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23495_20270605-2027-06-05",
@@ -4088,7 +4311,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270605-2027-06-05",
@@ -4106,7 +4330,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-23495_20270606-2027-06-06",
@@ -4124,7 +4349,8 @@
       "url": "https://idolmaster-official.jp/live_event/sidem_shinycolors_ss/",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270606-2027-06-06",
@@ -4142,7 +4368,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270612-2027-06-12",
@@ -4160,7 +4387,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270613-2027-06-13",
@@ -4178,7 +4406,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270619-2027-06-19",
@@ -4196,7 +4425,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270620-2027-06-20",
@@ -4214,7 +4444,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270626-2027-06-26",
@@ -4232,7 +4463,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270627-2027-06-27",
@@ -4250,7 +4482,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270703-2027-07-03",
@@ -4268,7 +4501,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270704-2027-07-04",
@@ -4286,7 +4520,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270710-2027-07-10",
@@ -4304,7 +4539,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270711-2027-07-11",
@@ -4322,7 +4558,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "lantis-rel-LABX-18001-2027-07-14",
@@ -4340,7 +4577,8 @@
       "url": "https://www.lantis.jp/sidem/releaseinfo/release_LABX-18001.html",
       "externalUrl": "",
       "catalogCode": "LABX-18001",
-      "repeat": false
+      "repeat": false,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270717-2027-07-17",
@@ -4358,7 +4596,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270718-2027-07-18",
@@ -4376,7 +4615,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270724-2027-07-24",
@@ -4394,7 +4634,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270725-2027-07-25",
@@ -4412,7 +4653,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
       "id": "portal-9638_20270731-2027-07-31",
@@ -4430,7 +4672,8 @@
       "url": "https://idolmaster-official.jp/sidem",
       "externalUrl": "",
       "catalogCode": "",
-      "repeat": true
+      "repeat": true,
+      "addedAt": "2026-12-22T23:08:19+09:00"
     }
   ]
 }
