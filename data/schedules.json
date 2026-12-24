@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-23T18:58:38+09:00",
+  "fetchedAt": "2026-12-24T17:00:37+09:00",
   "range": {
     "start": "2026-11-01",
     "end": "2027-07-31"
   },
   "sourceCounts": {
-    "portal": 192,
+    "portal": 193,
     "lantis": 40,
     "asobi": 10
   },
@@ -2356,6 +2356,24 @@
       "venue": "",
       "description": "",
       "url": "https://x.com/tukurifigure",
+      "externalUrl": "",
+      "catalogCode": "",
+      "repeat": false
+    },
+    {
+      "id": "portal-24494-2027-01-21",
+      "source": "portal",
+      "startDate": "2027-01-21",
+      "endDate": "2027-02-07",
+      "isMultiDay": true,
+      "timeText": "1/21～2/7",
+      "title": "「- THE LOYAL FELLOWS- DRAMATIC STARS × HUB」",
+      "rawTitle": "「- THE LOYAL FELLOWS- DRAMATIC STARS × HUB」",
+      "category": "コラボ・グッズ",
+      "rawCategory": "グッズ",
+      "venue": "",
+      "description": "",
+      "url": "https://www.pub-hub.com/index.php/sideM3",
       "externalUrl": "",
       "catalogCode": "",
       "repeat": false
