@@ -333,7 +333,7 @@
     <!-- Main Master-Detail Content -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-      <!-- Left Column: Monthly Calendar + Multi-Day Campaigns -->
+      <!-- Left Column: Monthly Calendar -->
       <section class="lg:col-span-5 space-y-3 lg:sticky lg:top-4">
         <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm space-y-3">
           <!-- Month Nav -->
@@ -367,20 +367,6 @@
             <span id="month-summary-badge" class="font-semibold text-[var(--foreground)]"></span>
           </div>
         </div>
-
-        <!-- Multi-day Ongoing Campaigns -->
-        <div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm">
-          <button
-            id="ongoing-toggle-btn"
-            type="button"
-            aria-expanded="true"
-            class="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
-          >
-            <span class="text-xs sm:text-sm font-bold" id="ongoing-heading">開催中の期間イベント・コラボ</span>
-            <span id="ongoing-chevron" class="text-xs font-bold text-[var(--muted-foreground)]">▴</span>
-          </button>
-          <div id="ongoing-list" class="mt-2.5 space-y-2"></div>
-        </div>
       </section>
 
       <!-- Right Column: Agenda Cards (or Cross-Month Search Results) -->
@@ -406,6 +392,24 @@
       </section>
 
     </div>
+
+    <!-- Multi-day Ongoing Campaigns -->
+    <section
+      id="ongoing-section"
+      aria-label="開催中の期間イベント・チケット受付"
+      class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-3 sm:p-4 shadow-sm"
+    >
+      <button
+        id="ongoing-toggle-btn"
+        type="button"
+        aria-expanded="true"
+        class="w-full flex items-center justify-between gap-2 text-left cursor-pointer"
+      >
+        <span class="text-xs sm:text-sm font-bold" id="ongoing-heading">開催中の期間イベント・コラボ</span>
+        <span id="ongoing-chevron" class="text-xs font-bold text-[var(--muted-foreground)]">▴</span>
+      </button>
+      <div id="ongoing-list" class="mt-2.5 grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
 
     <!-- Recently Added Events Section -->
     <section
