@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-25T00:58:17+09:00",
+  "fetchedAt": "2026-12-25T18:56:35+09:00",
   "range": {
     "start": "2026-11-01",
     "end": "2027-07-31"
   },
   "sourceCounts": {
-    "portal": 193,
+    "portal": 195,
     "lantis": 40,
     "asobi": 10
   },
@@ -187,7 +187,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-23964-2026-11-05-2026-11-26-16",
+      "id": "portal-tkt-23964-2026-11-05-2026-11-26-20",
       "source": "portal",
       "startDate": "2026-11-05",
       "endDate": "2026-11-26",
@@ -322,7 +322,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24188-2026-11-12-2026-11-29-9",
+      "id": "portal-tkt-24188-2026-11-12-2026-11-29-13",
       "source": "portal",
       "startDate": "2026-11-12",
       "endDate": "2026-11-29",
@@ -590,7 +590,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24154-2026-11-21-2026-12-06-14",
+      "id": "portal-tkt-24154-2026-11-21-2026-12-06-18",
       "source": "portal",
       "startDate": "2026-11-21",
       "endDate": "2026-12-06",
@@ -611,7 +611,7 @@
       "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
-      "id": "portal-tkt-24154-2026-11-21-2026-12-19-13",
+      "id": "portal-tkt-24154-2026-11-21-2026-12-19-17",
       "source": "portal",
       "startDate": "2026-11-21",
       "endDate": "2026-12-19",
@@ -822,7 +822,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24446-2026-11-25-2027-01-25-1",
+      "id": "portal-tkt-24539-2026-11-25-2027-01-25-2",
       "source": "portal",
       "startDate": "2026-11-25",
       "endDate": "2027-01-25",
@@ -831,12 +831,12 @@
       "endTime": "18:00",
       "timeText": "11/25〜1/25 18:00まで",
       "title": "【配信チケット】F＠NTASTIC BATTLE FES ～Wanna step in～ 長野公演 配信チケット",
-      "rawTitle": "【SideMF@NFES】～Wanna step in～ 長野公演 いよいよ今週末開催！展示・物販など現地施策情報を要チェック＆DAY1 昼公演の冒頭無料配信が決定！＆現地チケット・配信チケットも販売中！",
+      "rawTitle": "【SideMF@NFES】～Wanna step in～ 幕張公演 本日より配信チケット販売開始！！ストーリーとのお得なセットや定点カメラ映像も登場！",
       "category": "ライブ・イベント",
       "rawCategory": "チケット受付",
       "venue": "長野公演",
       "description": "配信チケット（2026-11-25〜2027-01-25 18:00まで）。詳細は公式ニュースまたは受付ページをご確認ください。",
-      "url": "https://idolmaster-official.jp/news/01_20636",
+      "url": "https://idolmaster-official.jp/news/01_20713",
       "externalUrl": "https://asobistage.asobistore.jp/event/sidem_fbfes_wsi_nagano/ticket",
       "catalogCode": "",
       "repeat": false,
@@ -1052,7 +1052,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24252-2026-12-01-2026-12-30-7",
+      "id": "portal-tkt-24252-2026-12-01-2026-12-30-11",
       "source": "portal",
       "startDate": "2026-12-01",
       "endDate": "2026-12-30",
@@ -1073,7 +1073,7 @@
       "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
-      "id": "portal-tkt-24252-2026-12-01-2026-12-30-6",
+      "id": "portal-tkt-24252-2026-12-01-2026-12-30-10",
       "source": "portal",
       "startDate": "2026-12-01",
       "endDate": "2026-12-30",
@@ -1607,7 +1607,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24432-2026-12-17-2027-01-24-5",
+      "id": "portal-tkt-24432-2026-12-17-2027-01-24-9",
       "source": "portal",
       "startDate": "2026-12-17",
       "endDate": "2027-01-24",
@@ -1685,7 +1685,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24381-2026-12-18-2027-01-24-4",
+      "id": "portal-tkt-24381-2026-12-18-2027-01-24-8",
       "source": "portal",
       "startDate": "2026-12-18",
       "endDate": "2027-01-24",
@@ -1820,7 +1820,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24446-2026-12-22-2026-12-26-0",
+      "id": "portal-tkt-24541-2026-12-22-2026-12-26-4",
       "source": "portal",
       "startDate": "2026-12-22",
       "endDate": "2026-12-26",
@@ -1936,7 +1936,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24486-2026-12-24-2027-01-16-3",
+      "id": "portal-tkt-24539-2026-12-24-2027-01-16-1",
       "source": "portal",
       "startDate": "2026-12-24",
       "endDate": "2027-01-16",
@@ -1945,16 +1945,37 @@
       "endTime": "23:59",
       "timeText": "12/24〜1/16 23:59まで",
       "title": "【チケット販売】F＠NTASTIC BATTLE FES ～Wanna step in～ 幕張公演 一般発売(先着)",
-      "rawTitle": "【SideMF@NFES】 ～Wanna step in～ 本日18:00より長野公演一般発売2次(先着)・12/24 12:00より幕張公演一般発売(先着)のお申し込み受付開始！",
+      "rawTitle": "【SideMF@NFES】～Wanna step in～ 幕張公演 本日より配信チケット販売開始！！ストーリーとのお得なセットや定点カメラ映像も登場！",
       "category": "ライブ・イベント",
       "rawCategory": "チケット受付",
       "venue": "幕張公演",
       "description": "一般発売(先着)（2026-12-24〜2027-01-16 23:59まで）。詳細は公式ニュースまたは受付ページをご確認ください。",
-      "url": "https://idolmaster-official.jp/news/01_20672",
+      "url": "https://idolmaster-official.jp/news/01_20713",
       "externalUrl": "https://asobiticket2.asobistore.jp/receptions/28ea7585-d2a9-47fd-92be-8ccce514e772",
       "catalogCode": "",
       "repeat": false,
       "addedAt": "2026-12-22T23:42:53+09:00"
+    },
+    {
+      "id": "portal-tkt-24541-2026-12-24-2027-01-05-3",
+      "source": "portal",
+      "startDate": "2026-12-24",
+      "endDate": "2027-01-05",
+      "isMultiDay": true,
+      "subKind": "ticket_sale",
+      "endTime": "",
+      "timeText": "12/24〜1/5",
+      "title": "【チケット販売】F＠NTASTIC BATTLE FES ～Wanna step in～ 長野公演 チケット受付",
+      "rawTitle": "【SideMF@NFES】～Wanna step in～ 長野公演 いよいよ今週末開催！展示・物販など現地施策情報を要チェック＆DAY1 昼公演の冒頭無料配信が決定！＆現地チケット・配信チケットも販売中！",
+      "category": "ライブ・イベント",
+      "rawCategory": "チケット受付",
+      "venue": "長野公演",
+      "description": "チケット受付（2026-12-24〜2027-01-05）。詳細は公式ニュースまたは受付ページをご確認ください。",
+      "url": "https://idolmaster-official.jp/news/01_20636",
+      "externalUrl": "",
+      "catalogCode": "",
+      "repeat": false,
+      "addedAt": "2026-12-25T18:56:35+09:00"
     },
     {
       "id": "lantis-radio-2026-12-25",
@@ -2012,6 +2033,27 @@
       "catalogCode": "",
       "repeat": false,
       "addedAt": "2026-12-22T23:08:19+09:00"
+    },
+    {
+      "id": "portal-tkt-24539-2026-12-25-2027-02-22-0",
+      "source": "portal",
+      "startDate": "2026-12-25",
+      "endDate": "2027-02-22",
+      "isMultiDay": true,
+      "subKind": "ticket_stream",
+      "endTime": "18:00",
+      "timeText": "12/25〜2/22 18:00まで",
+      "title": "【配信チケット】F＠NTASTIC BATTLE FES ～Wanna step in～ 幕張公演 配信チケット",
+      "rawTitle": "【SideMF@NFES】～Wanna step in～ 幕張公演 本日より配信チケット販売開始！！ストーリーとのお得なセットや定点カメラ映像も登場！",
+      "category": "ライブ・イベント",
+      "rawCategory": "チケット受付",
+      "venue": "幕張公演",
+      "description": "配信チケット（2026-12-25〜2027-02-22 18:00まで）。詳細は公式ニュースまたは受付ページをご確認ください。",
+      "url": "https://idolmaster-official.jp/news/01_20713",
+      "externalUrl": "https://asobistage.asobistore.jp/event/sidem_fbfes_wsi_makuhari/ticket",
+      "catalogCode": "",
+      "repeat": false,
+      "addedAt": "2026-12-25T18:56:35+09:00"
     },
     {
       "id": "portal-24128_20261226-2026-12-26",
@@ -3211,7 +3253,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "portal-tkt-24252-2027-02-24-2027-03-22-8",
+      "id": "portal-tkt-24252-2027-02-24-2027-03-22-12",
       "source": "portal",
       "startDate": "2027-02-24",
       "endDate": "2027-03-22",
