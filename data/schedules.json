@@ -1,11 +1,11 @@
 {
-  "fetchedAt": "2026-12-27T00:44:09+09:00",
+  "fetchedAt": "2026-12-28T00:44:54+09:00",
   "range": {
     "start": "2026-11-01",
     "end": "2027-07-31"
   },
   "sourceCounts": {
-    "portal": 195,
+    "portal": 194,
     "lantis": 40,
     "asobi": 10
   },
@@ -185,27 +185,6 @@
       "catalogCode": "",
       "repeat": true,
       "addedAt": "2026-12-22T23:08:19+09:00"
-    },
-    {
-      "id": "portal-tkt-23964-2026-11-05-2026-11-26-20",
-      "source": "portal",
-      "startDate": "2026-11-05",
-      "endDate": "2026-11-26",
-      "isMultiDay": true,
-      "subKind": "ticket_lottery",
-      "endTime": "23:59",
-      "timeText": "11/5〜11/26 23:59まで",
-      "title": "【チケット抽選】THE IDOLM@STER SideM PRODUCER MEETING ~AJewelholIc!!!~ アソビストアプレミアム会員２次先行",
-      "rawTitle": "【SideMプロミ2027】「THE IDOLM@STER SideM PRODUCER MEETING ～AJewelholIc!!!～」 本日12:00よりアソビストアプレミアム会員2次先行のお申し込み受付開始！",
-      "category": "ライブ・イベント",
-      "rawCategory": "チケット受付",
-      "venue": "",
-      "description": "アソビストアプレミアム会員２次先行（2026-11-05〜2026-11-26 23:59まで）。詳細は公式ニュースまたは受付ページをご確認ください。",
-      "url": "https://idolmaster-official.jp/news/01_20266",
-      "externalUrl": "https://asobiticket2.asobistore.jp/receptions/80a8a372-e672-4f71-87c1-c80e48135632",
-      "catalogCode": "",
-      "repeat": false,
-      "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
       "id": "lantis-radio-2026-11-06",
