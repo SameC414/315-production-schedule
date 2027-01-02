@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-02T00:57:14+09:00",
+  "fetchedAt": "2027-01-03T00:44:44+09:00",
   "range": {
     "start": "2026-12-01",
     "end": "2027-08-31"
@@ -444,25 +444,6 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-9-2026-12-10",
-      "source": "asobi",
-      "startDate": "2026-12-10",
-      "endDate": "2026-12-10",
-      "isMultiDay": false,
-      "timeText": "15:00",
-      "title": "CONNECT WITH STAGE! 新ストーリー公開",
-      "rawTitle": "「315プロダクション エピソード」公開！",
-      "category": "ゲーム",
-      "rawCategory": "315コンテンツ",
-      "venue": "ASOBI STORE（315 PASSION CONTENTS）",
-      "description": "2026年12月10日(木)15:00より、「315プロダクション エピソード」の「CONNECT WITH STAGE!」に新しいストーリーを追加いたしました。 「315プロダクション エピソード」掲載内容 ■CONNECT WITH STAGE! ・「Growing Gravity」 ・「誰がために歌はある」 ・「誇れるように」 ・「ナイスでクールなガチバトル！」 ・「おもてなしの心で」 ・「走って、休んで、また走って」 ・「届け！情熱のエール」 ・「情熱のトラス」 掲…",
-      "url": "https://asobistory.asobistore.jp/info/detail/90ynxl4qj5kdm43",
-      "externalUrl": "",
-      "catalogCode": "",
-      "repeat": false,
-      "addedAt": "2026-12-22T23:08:19+09:00"
-    },
-    {
       "id": "lantis-radio-2026-12-11",
       "source": "lantis",
       "startDate": "2026-12-11",
@@ -501,7 +482,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-8-2026-12-12",
+      "id": "asobi-9-2026-12-12",
       "source": "asobi",
       "startDate": "2026-12-12",
       "endDate": "2026-12-12",
@@ -596,7 +577,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-7-2026-12-13",
+      "id": "asobi-8-2026-12-13",
       "source": "asobi",
       "startDate": "2026-12-13",
       "endDate": "2026-12-13",
@@ -634,7 +615,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-6-2026-12-16",
+      "id": "asobi-7-2026-12-16",
       "source": "asobi",
       "startDate": "2026-12-16",
       "endDate": "2026-12-16",
@@ -790,7 +771,7 @@
       "addedAt": "2026-12-22T23:42:53+09:00"
     },
     {
-      "id": "asobi-5-2026-12-19",
+      "id": "asobi-6-2026-12-19",
       "source": "asobi",
       "startDate": "2026-12-19",
       "endDate": "2026-12-19",
@@ -828,7 +809,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-4-2026-12-20",
+      "id": "asobi-5-2026-12-20",
       "source": "asobi",
       "startDate": "2026-12-20",
       "endDate": "2026-12-20",
@@ -982,7 +963,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-3-2026-12-24",
+      "id": "asobi-4-2026-12-24",
       "source": "asobi",
       "startDate": "2026-12-24",
       "endDate": "2026-12-24",
@@ -1140,7 +1121,7 @@
       "addedAt": "2026-12-25T18:56:35+09:00"
     },
     {
-      "id": "asobi-2-2026-12-26",
+      "id": "asobi-3-2026-12-26",
       "source": "asobi",
       "startDate": "2026-12-26",
       "endDate": "2026-12-26",
@@ -1197,7 +1178,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-1-2026-12-27",
+      "id": "asobi-2-2026-12-27",
       "source": "asobi",
       "startDate": "2026-12-27",
       "endDate": "2026-12-27",
@@ -1292,7 +1273,7 @@
       "addedAt": "2026-12-22T23:08:19+09:00"
     },
     {
-      "id": "asobi-0-2027-01-02",
+      "id": "asobi-1-2027-01-02",
       "source": "asobi",
       "startDate": "2027-01-02",
       "endDate": "2027-01-02",
@@ -1328,6 +1309,25 @@
       "catalogCode": "",
       "repeat": true,
       "addedAt": "2026-12-22T23:08:19+09:00"
+    },
+    {
+      "id": "asobi-0-2027-01-03",
+      "source": "asobi",
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "isMultiDay": false,
+      "timeText": "0:00",
+      "title": "「アイドルたちの1コマ」お正月にもケンカして（大河 タケル・円城寺 道流・牙崎 漣）",
+      "rawTitle": "「アイドルたちの1コマ」ストーリー追加！",
+      "category": "ゲーム",
+      "rawCategory": "315コンテンツ",
+      "venue": "ASOBI STORE（315 PASSION CONTENTS）",
+      "description": "2027年1月3日(日) 0:00より、「315プロダクション エピソード」の「アイドルたちの1コマ」に新しいストーリーを追加いたしました。 ■タイトル お正月にもケンカして ■登場アイドル ・大河 タケル ・円城寺 道流 ・牙崎 漣 ※注意事項 ・アイドルたちの1コマにはボイスがつきません。 ・閲覧にはアソビストア会員への登録(無料)が必要となります。 ・閲覧に関わるインターネット通信費用はお客様のご負担となります。 ・データ通信量が多くなることが想定されるため、Wi-F…",
+      "url": "https://asobistory.asobistore.jp/info/detail/q3gzjkm62wl1o27",
+      "externalUrl": "",
+      "catalogCode": "",
+      "repeat": false,
+      "addedAt": "2027-01-03T00:44:44+09:00"
     },
     {
       "id": "portal-9638_20270103-2027-01-03",
